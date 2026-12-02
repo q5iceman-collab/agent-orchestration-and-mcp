@@ -1,0 +1,19 @@
+# Secrets — never commit a real key
+.env
+
+# Python virtual environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# uv caches
+.uv-cache/
+uv-cache/
+.cache/
+
+# OS
+.DS_Store
+Thumbs.db
