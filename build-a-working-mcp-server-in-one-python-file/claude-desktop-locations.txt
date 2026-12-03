@@ -1,0 +1,19 @@
+Where things live (check the Settings page first: it is always right for your version)
+
+CONFIG FILE: claude_desktop_config.json
+  Easiest way (any computer): in Claude Desktop open Settings, go to the page that lists
+  local MCP servers (Desktop app > Extensions > Manage > Local MCP servers on current
+  Windows versions; Developer on older versions and on Mac), and click Edit config.
+  Windows, current Microsoft Store version:
+    %LOCALAPPDATA%\Claude-Data\anthropicpbc.claude_<random letters>\claude_desktop_config.json
+    (the folder name after "anthropicpbc.claude_" differs a little per install)
+  Windows, older installer version:
+    %APPDATA%\Claude\claude_desktop_config.json
+  Mac:
+    ~/Library/Application Support/Claude/claude_desktop_config.json
+
+LOGS (server logs are named mcp-server-NAME.log, for example mcp-server-filesystem.log)
+  Windows (current):  %LOCALAPPDATA%\Claude\logs
+  Windows (older):    %APPDATA%\Claude\logs
+  Mac:                ~/Library/Logs/Claude
+  Or click "View logs" next to the server in Settings.

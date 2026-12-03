@@ -1,0 +1,19 @@
+Inspector commands for Mac (Terminal). Copy one line at a time. Change YOURNAME to your user name.
+
+START THE WEB INSPECTOR on the filesystem server and the test folder
+  npx -y @modelcontextprotocol/inspector@2.17.0 npx -y @modelcontextprotocol/server-filesystem@2.4.1 /Users/YOURNAME/mcp-demo/sort-me
+  It prints a link. Open the link (Command-click it, or copy it into your browser).
+  Press Control+C in Terminal to stop it.
+
+THE SAME WITH ONE SCRIPT
+  sh run-inspector.sh
+
+START IT FROM A CONFIG FILE (the mcpServers shape from the earlier lectures)
+  npx -y @modelcontextprotocol/inspector@2.17.0 --config ./inspector-config-mac.json
+
+COMMAND-LINE MODE
+  npx -y @modelcontextprotocol/inspector@2.17.0 --cli npx -y @modelcontextprotocol/server-filesystem@2.4.1 /Users/YOURNAME/mcp-demo/sort-me --method tools/list
+  npx -y @modelcontextprotocol/inspector@2.17.0 --cli npx -y @modelcontextprotocol/server-filesystem@2.4.1 /Users/YOURNAME/mcp-demo/sort-me --method tools/call --tool-name list_directory --tool-arg path=/Users/YOURNAME/mcp-demo/sort-me
+
+ONE-FILE CHECK
+  python3 inspector_check.py

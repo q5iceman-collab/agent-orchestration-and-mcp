@@ -1,0 +1,22 @@
+Inspector commands for Windows (PowerShell). Copy one line at a time.
+
+START THE WEB INSPECTOR on the filesystem server and the test folder
+  npx -y @modelcontextprotocol/inspector@2.17.0 npx -y @modelcontextprotocol/server-filesystem@2.4.1 C:\mcp-demo\sort-me
+  It prints a link. Open the link (hold Ctrl and click it, or copy it into your browser).
+  If your browser opens by itself, even better. Press Ctrl+C in the terminal to stop it.
+
+THE SAME WITH ONE SCRIPT
+  powershell -ExecutionPolicy Bypass -File .\run-inspector.ps1
+
+START IT FROM A CONFIG FILE (the mcpServers shape from the earlier lectures)
+  npx -y @modelcontextprotocol/inspector@2.17.0 --config .\inspector-config-windows.json
+  The server list is read-only in this mode. Pick filesystem and flip its switch.
+
+COMMAND-LINE MODE (no browser: handy for scripts and quick checks)
+  List the tools:
+  npx -y @modelcontextprotocol/inspector@2.17.0 --cli npx -y @modelcontextprotocol/server-filesystem@2.4.1 C:\mcp-demo\sort-me --method tools/list
+  Call one tool:
+  npx -y @modelcontextprotocol/inspector@2.17.0 --cli npx -y @modelcontextprotocol/server-filesystem@2.4.1 C:\mcp-demo\sort-me --method tools/call --tool-name list_directory --tool-arg path=C:\mcp-demo\sort-me
+
+ONE-FILE CHECK
+  python inspector_check.py

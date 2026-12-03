@@ -38,6 +38,13 @@ When a lecture uses a Gemini key, copy `.env.example` to a new file named `.env`
 4. [Workflows vs Agents: Build the Tool-Calling Loop](workflows-vs-agents-build-the-tool-calling-loop/) — write a short agent loop and a fixed workflow, and see how they differ.
 5. [The Integration Mess MCP Was Built to Fix](the-integration-mess-mcp-was-built-to-fix/) — why MCP exists, with a simple diagram. Slides only.
 6. [Hosts, Clients and Servers: Who Talks to Whom](hosts-clients-and-servers-who-talks-to-whom/) — the three MCP roles, and a ready-made time server you can talk to from the terminal.
+7. [Tools, Resources and Prompts: What a Server Can Offer](tools-resources-and-prompts-what-a-server-can-offer/) — ask a small cafe server what it offers, and see its one tool, one resource and one prompt.
+8. [Stdio vs Streamable HTTP: Local and Remote Transports](stdio-vs-streamable-http-local-and-remote-transports/) — send the same request over stdio and over Streamable HTTP, and see that the answer is the same.
+9. [Inside the New Stateless MCP Spec](inside-the-new-stateless-mcp-spec/) — try the newest MCP rules: ask the server who it is with server/discover, and order from two copies of it.
+10. [Plug a Ready-Made Server into Claude Desktop](plug-a-ready-made-server-into-claude-desktop/) — add the official filesystem server to Claude Desktop, and fix a path you broke on purpose.
+11. [The Same Server in VS Code with Copilot Free](the-same-server-in-vs-code-with-copilot-free/) — use the same filesystem server in VS Code with Copilot Free, and compare the two config formats.
+12. [See Inside Any Server with the MCP Inspector](see-inside-any-server-with-the-mcp-inspector/) — try a server's tools by hand in the MCP Inspector, and read the messages it logs.
+13. [Build a Working MCP Server in One Python File](build-a-working-mcp-server-in-one-python-file/) — build your own MCP server in one Python file, with one tool that saves a research note, and test it in the Inspector.
 
 ## Keep your API key private
 

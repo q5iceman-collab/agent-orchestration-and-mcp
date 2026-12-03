@@ -1,0 +1,26 @@
+Where things live (VS Code and Copilot)
+
+PROJECT CONFIG FILE (the one in the video)
+  .vscode/mcp.json    inside your project folder
+  Format: "servers" with a "type" field (stdio). Per project. Easy to share.
+  Note: newer VS Code versions label this the older "local harness" way. It still works.
+
+NEWER ROOT FILE
+  .mcp.json           in the root of your project folder
+  Format: "mcpServers", the same shape as Claude Desktop and Cursor.
+  In VS Code: Command Palette (Ctrl+Shift+P), then "MCP: Open Workspace Folder MCP Configuration".
+  Use whichever your VS Code offers; check the key first.
+
+YOUR OWN LIST (all projects)
+  Command Palette, then "MCP: Open User Configuration".
+
+USEFUL COMMANDS (Command Palette, Ctrl+Shift+P; on a Mac, Command+Shift+P)
+  MCP: List Servers            see each server and its state
+  MCP: Show Output             read the server log
+  Chat: Open Chat              then pick Agent in the mode list
+
+WINDOWS PATHS
+  VS Code program: %LOCALAPPDATA%\Programs\Microsoft VS Code\Code.exe
+  Test folder:     C:\mcp-demo\sort-me
+MAC PATHS
+  Test folder:     ~/mcp-demo/sort-me    (use /Users/YOURNAME/mcp-demo/sort-me in the config)
