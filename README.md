@@ -65,7 +65,7 @@ When a lecture uses a Gemini key, copy `.env.example` to a new file named `.env`
 31. [When One Agent Is Not Enough, and When It Is](when-one-agent-is-not-enough-and-when-it-is/) — the Resource Guide and the files for this lecture.
 32. [The Supervisor Pattern: One Lead, Many Specialists](the-supervisor-pattern-one-lead-many-specialists/) — the Resource Guide and the files for this lecture.
 33. [Handoffs vs Agents as Tools: Two Ways to Delegate](handoffs-vs-agents-as-tools-two-ways-to-delegate/) — the Resource Guide and the files for this lecture.
-34. [Shared State and Memory Through an MCP Server](shared-state-and-memory-through-an-mcp-server/) — the Shared Workspace student pack: guide, Python source and expected output. The Windows .exe from the Udemy download is not in this repo; run the Python source instead.
+34. [Shared State and Memory Through an MCP Server](shared-state-and-memory-through-an-mcp-server/) — the Shared Workspace student pack: the Windows demo (.exe), guide and Python source.
 35. [Context Isolation and Failure Recovery](context-isolation-and-failure-recovery/) — the Resource Guide and the files for this lecture.
 36. [OpenAI Agents SDK: Agents, Handoffs and MCP Servers](openai-agents-sdk-agents-handoffs-and-mcp-servers/) — the Resource Guide and the files for this lecture.
 37. [Team as a Graph with Checkpoints](team-as-a-graph-with-checkpoints/) — the Resource Guide and the files for this lecture.
@@ -85,6 +85,23 @@ When a lecture uses a Gemini key, copy `.env.example` to a new file named `.env`
 51. [Add the Fact-Checker Loop, Tracing and Evals](add-the-fact-checker-loop-tracing-and-evals/) — the Resource Guide and the files for this lecture.
 52. [Run the Newsroom on a Brand-New Topic](run-the-newsroom-on-a-brand-new-topic/) — the Resource Guide and the files for this lecture.
 53. [Congratulations and Thank You](congratulations-and-thank-you/) — a closing thank-you. The folder holds the lecture guide.
+
+## Assignments
+
+Each section of the course ends with an assignment. Open the file for your section, do the steps, and check your work against the model answer inside it.
+
+1. [Add a Second Tool](assignments/section-01-assignment-add-a-second-tool.md)
+2. [Design a Server on Paper](assignments/section-02-assignment-design-a-server-on-paper.md)
+3. [Connect and Inspect](assignments/section-03-assignment-connect-and-inspect.md)
+4. [Extend the Notes Server](assignments/section-04-assignment-extend-the-notes-server.md)
+5. [Your Own Two-Server Agent](assignments/section-05-assignment-your-own-two-server-agent.md)
+6. [Go Live](assignments/section-06-assignment-go-live.md)
+7. [Pick and Build a Pattern](assignments/section-07-assignment-pick-and-build-a-pattern.md)
+8. [Build a Two-Specialist Team](assignments/section-08-assignment-build-a-two-specialist-team.md)
+9. [Framework Face-Off](assignments/section-09-assignment-framework-face-off.md)
+10. [Draw the Protocol Map](assignments/section-10-assignment-draw-the-protocol-map.md)
+11. [Harden and Measure](assignments/section-11-assignment-harden-and-measure.md)
+12. [Your Newsroom Briefing](assignments/section-12-assignment-your-newsroom-briefing.md)
 
 ## Keep your API key private
 
