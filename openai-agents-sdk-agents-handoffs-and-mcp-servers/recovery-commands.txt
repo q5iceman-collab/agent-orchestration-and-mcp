@@ -1,0 +1,21 @@
+Context isolation and failure recovery
+Run these in the agent-team project folder (Windows: PowerShell in VS Code; Mac: Terminal).
+recovery.py uses your notes MCP server (notes_server.py) and a few helpers from lead.py.
+
+1. Put your free Gemini key in .env (copy .env.example to .env first). Never share .env.
+2. Three workers, each with a clean context and only its own tool:
+   uv run recovery.py
+3. Wait one minute (the free tier allows 15 requests a minute for Flash-Lite).
+4. Break the meetings worker on purpose (its tool hangs) and watch the team carry on:
+   uv run recovery.py --break
+5. Run the checks (the first six need no key; the live run needs the key):
+   uv run test_recovery.py
+
+What to expect:
+  Normal run: the tool each worker uses, then "meetings worker: OK", "coffee worker: OK",
+  "tea worker: OK" and a short briefing.
+  --break: "meetings worker, attempt 1: timed out after 8 s, retrying", then
+  "meetings worker: failed after 2 attempts (timed out after 8 s). The team carries on.",
+  the coffee and tea results, and a briefing that says the meetings part is missing.
+  The wording changes from run to run.
+Try your own: change TIMEOUT, RETRIES or MAX_STEPS at the top of recovery.py, or break a different worker.

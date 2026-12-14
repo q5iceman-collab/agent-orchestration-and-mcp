@@ -1,0 +1,25 @@
+Common problems with reviewer.py
+
+429 RESOURCE_EXHAUSTED "Generate content requests per minute limit exceeded on Free Tier"
+  The free tier allows 15 requests a minute for gemini-3.5-flash-lite. One run makes up to 7 calls.
+  Wait a minute, then run again. Don't run both commands back to back.
+
+It always stops at the round limit
+  A checklist item may be too strict or unclear. Make each item one specific, checkable thing,
+  or raise MAX_ROUNDS a little. Every extra round costs two more calls.
+
+The reviewer passes a draft that looks wrong to you
+  The reviewer is a model too. Make the item more specific (for example "50 words or fewer"
+  instead of "short"), and read the notes it sends back.
+
+pydantic ValidationError on reply.parsed
+  The reply did not match the Review schema. Run it again. It is rare with response_schema set.
+
+"No module named google", "dotenv", "mcp" or "pydantic"
+  Run the command with uv run inside the project folder, so uv uses the project's packages.
+
+The notes server does not start (FileNotFoundError: uv)
+  reviewer.py starts notes_server.py with uv. Run it from the project folder.
+
+Missing key / "API key not valid" / 400 or 403
+  Your .env has no GEMINI_API_KEY, or the key is wrong. Copy .env.example to .env and paste your key.

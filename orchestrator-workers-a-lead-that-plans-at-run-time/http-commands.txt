@@ -1,0 +1,47 @@
+Serve MCP over Streamable HTTP - every command from the lecture, and what you should see
+Run them in the project folder (Windows PowerShell first; on a Mac use Terminal, same commands).
+
+1) Install or update the packages (once):
+   uv sync
+
+2) Start the server over Streamable HTTP (window 1; leave it running):
+   uv run notes_server.py --http
+   You should see:  INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+   Without --http the same file runs over stdio, as in the earlier lectures.
+
+3) Open the MCP Inspector on the HTTP address (window 2):
+   npx -y @modelcontextprotocol/inspector@2.17.0 --server-url http://127.0.0.1:8000/mcp --transport http --protocol-era modern
+   (or: powershell -ExecutionPolicy Bypass -File .\run-http-inspector.ps1   /   Mac: sh run-http-inspector.sh)
+   Open the link it prints (it contains a one-time token). Click the switch on the 127.0.0.1:8000 card.
+   You should see: Connected, and MCP 2026-07-28 on the card.
+   Tools tab > save_note > Topic: tea, Text: Oolong is partly oxidized. > Execute Tool
+   You should see: "note_count": 2 and "message": "Saved your note to notes/tea.md."
+   Network tab (right side): every row is POST http://127.0.0.1:8000/mcp with 200 OK.
+   Open the newest row: mcp-method tools/call, mcp-name save_note, mcp-protocol-version 2026-07-28.
+   Stop the Inspector with Ctrl+C when you are done.
+
+4) Call the server from Python (window 2 or 3, while the server runs):
+   uv run http_client.py
+   You should see:
+     Tools: save_note, search_notes, add_search_key
+     Tea notes: - Green tea is best brewed at about 80 degrees.
+     - Oolong is partly oxidized.          (only if you saved it in step 3)
+
+5) See every raw POST and reply:
+   uv run http_client.py --wire
+   You should see three blocks, one per POST to /mcp:
+     >>> POST /mcp   MCP-Protocol-Version: 2026-07-28
+         Mcp-Method: server/discover
+         body: {"jsonrpc":"2.0","id":1,"method":"server/discover","params":{}}
+     <<< 200 application/json
+         {"jsonrpc":"2.0","id":1,"result":{...
+   then tools/list, then resources/read with  Mcp-Name: notes://tea
+
+6) Stop the server: click its window and press Ctrl+C.
+
+7) Run the checks without typing (stop the server first: the test starts its own on port 8000):
+   uv run test_http.py
+   You should see five PASS lines and: All 5 checks passed.
+
+Optional, the same POST by hand with curl (Windows: use curl.exe in PowerShell). The body file is http-call-request.json:
+   curl -s -w "\n" http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" -H "MCP-Protocol-Version: 2026-07-28" -H "Mcp-Method: resources/read" -H "Mcp-Name: notes://tea" -d @http-call-request.json

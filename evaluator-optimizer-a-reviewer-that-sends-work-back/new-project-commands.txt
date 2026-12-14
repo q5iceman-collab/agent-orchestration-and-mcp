@@ -1,0 +1,39 @@
+Sampling, Roots and Long Jobs in New Projects - every command from the lecture
+(Windows PowerShell, in the project folder. On a Mac, the same lines work in Terminal.)
+
+1. Put your free Gemini key in .env (once):
+   copy .env.example .env          (Mac: cp .env.example .env)
+   Open .env and replace your-key-here with your key from https://aistudio.google.com/apikey
+   Never share or commit your .env file.
+
+2. Install the packages (once):
+   uv sync
+
+3. Run the client. It starts the new server for you:
+   uv run new_project_client.py
+
+4. Expected result (Gemini words its summary a little differently each time):
+   Protocol version: 2026-07-28
+
+   Summary from Gemini:
+   Between November and December 2026, the team
+   kicked off design, selected Python for the
+   server, demoed a two-server agent loop, and
+   planned the next sprint.
+
+   7 files in sort-me:
+   - budget.csv
+   - holiday.png
+   - ideas.md
+   - invoice.pdf
+   - logo.png
+   - meeting-notes.txt
+   - recipe.txt
+
+5. Try another folder: in new_project_client.py change "sort-me" to "notes", save, and run step 3 again.
+   You should see: 3 files in notes: with coffee.md, meetings.md and tea.md.
+
+6. Check everything without typing:
+   uv run test_new_project.py
+   Expected with a key:    PASS: all 5 new-project checks (folder parameter, errors, Gemini call)
+   Expected without a key: SKIP: no GEMINI_API_KEY ... then PASS: all 4 new-project checks (folder parameter, errors)

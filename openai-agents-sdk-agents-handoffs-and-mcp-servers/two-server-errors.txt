@@ -1,0 +1,24 @@
+Connect Many Servers to One Agent Loop - if something goes wrong
+
+1. "No API key" or an error about the API key
+   Create a file called .env in the project folder, next to two_server_agent.py.
+   Put this line in it, with your own key instead of the placeholder:
+   GEMINI_API_KEY=your-key-here
+
+2. "503 UNAVAILABLE" or "This model is currently experiencing high demand"
+   The free Gemini service is busy for a moment. Wait a little, then run the script again.
+
+3. "npx is not recognized" or "No such file or directory: npx"
+   The filesystem server runs with npx, which comes with Node.js. Install Node.js from nodejs.org,
+   open a new terminal window, and check with: node --version
+
+4. The filesystem result says "Access denied" or "ENOENT"
+   The filesystem server may only use the sort-me folder. Use the path . for that folder,
+   or a file name inside it, such as ideas.md.
+
+5. The note count is higher than in the video
+   Each run adds one line to notes/files.md. That is expected. Delete the extra lines if you want the same count.
+
+6. "ModuleNotFoundError: No module named 'mcp'" or "No module named 'google'"
+   Run: uv sync
+   Then run the script with: uv run two_server_agent.py

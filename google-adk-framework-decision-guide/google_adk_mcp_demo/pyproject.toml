@@ -1,0 +1,10 @@
+[project]
+name = "google-adk-mcp-course-demo"
+version = "1.0.0"
+description = "A read-only Google ADK and MCP teaching demo"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "google-adk[mcp]==2.16.0",
+  "python-dotenv==1.2.1",
+  "mcp==1.30.0",
+]

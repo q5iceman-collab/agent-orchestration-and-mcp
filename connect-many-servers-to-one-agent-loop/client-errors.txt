@@ -1,0 +1,19 @@
+Talk to Any Server with the Python Client - if something goes wrong
+
+1. "ModuleNotFoundError: No module named 'mcp'"
+   You are not using the project environment. Run: uv sync
+   Then run the script with: uv run client_demo.py
+
+2. "ImportError: cannot import name 'Client' from 'mcp'"
+   The installed MCP library is version 1. This course uses SDK version 2.
+   Check pyproject.toml: it should say "mcp>=2.3.0". Then run: uv sync
+
+3. "uv: command not found" or "'uv' is not recognized"
+   Install uv from docs.astral.sh/uv, then open a new terminal window.
+
+4. The client cannot start the server (for example "No such file or directory: notes_server.py")
+   Run the command from the project folder, the folder that holds notes_server.py and client_demo.py.
+   On Windows: open that folder in File Explorer, click the address bar, type powershell, press Enter.
+
+5. The note count is higher than in the video
+   Each run adds one line to notes/tea.md. That is expected. Delete the extra lines if you want the same count.

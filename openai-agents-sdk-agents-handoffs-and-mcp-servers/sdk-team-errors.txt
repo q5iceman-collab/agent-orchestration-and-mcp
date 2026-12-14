@@ -1,0 +1,29 @@
+Common problems with sdk_team.py
+
+httpx.ConnectError / "All connection attempts failed" / Connection refused (127.0.0.1:8000)
+  The HTTP notes server is not running. In another terminal: uv run notes_server.py --http
+
+"address already in use" when starting the server
+  Another copy of the server is already running on port 8000. Use that one, or stop it with Ctrl+C.
+
+litellm.RateLimitError / 429 RESOURCE_EXHAUSTED
+  The free tier allows 15 requests a minute for gemini-3.5-flash-lite. One team run makes about
+  7 calls. Wait a minute and run again.
+
+litellm.ServiceUnavailableError / 503
+  The model is busy for a moment. Wait a minute and run again.
+
+litellm.AuthenticationError / "API key not valid" / missing key
+  Your .env has no GEMINI_API_KEY, or the key is wrong. Copy .env.example to .env and paste your key.
+
+"OPENAI_API_KEY is not set" or a tracing warning
+  Keep set_tracing_disabled(True) near the top of sdk_team.py. You do not need an OpenAI key.
+
+MaxTurnsExceeded
+  The agents went back and forth too many times. Run it again, or make the request clearer.
+
+The Researcher finds nothing
+  It searched the wrong topic or dates. The topics are coffee, meetings and tea; run it again.
+
+"No module named agents" or "litellm"
+  Run uv sync, then use uv run inside the project folder.

@@ -1,0 +1,67 @@
+<!doctype html><meta charset="utf-8"><title>Eval Lab</title><style>body{font:19px Arial;background:#f2ebdf;color:#21201d;margin:30px;max-width:1500px}h1{font:38px Georgia;margin:12px 0}button{background:#205b5e;color:white;border:0;border-radius:8px;padding:13px;margin:6px;cursor:pointer}#summary{font-size:25px;margin:16px 0}table{border-collapse:collapse;width:100%;background:#fffdf9}th,td{padding:10px;border-bottom:1px solid #d6cec0;text-align:left}tr{cursor:pointer}#detail{background:white;border-radius:10px;padding:18px;margin-top:16px;min-height:80px}small{font-size:15px}.bad{color:#9d4129}.ok{color:#205b5e}</style><h1>Evals: Did the Team Improve?</h1><p>Ten fixed questions · two saved response fixtures · code checks + Gemini review</p><button onclick="checks()">1 · Run code checks</button><button onclick="saved()">2 · Show recorded Gemini review</button><button onclick="live()">Run live Gemini review</button><div id="summary">Start with the same questions for both versions.</div><table><thead><tr><th>Case</th><th>Research question</th><th>Baseline</th><th>Candidate</th></tr></thead><tbody id="rows"></tbody></table><div id="detail">Select a row to inspect the reference and both answers.</div><p><small>Instructor-authored fixtures demonstrate evaluation mechanics. Scores are not a benchmark of a deployed agent team. Code checks match phrases; a model judge can be wrong. Review failures.</small></p><script>const cases=[{"id": "Q01", "question": "Who exposes an MCP tool?", "reference": "An MCP server exposes tools.", "term": "server", "baseline": "An MCP server exposes tools.", "candidate": "An MCP server exposes tools."}, {"id": "Q02", "question": "What does a trace describe?", "reference": "A trace describes one complete run.", "term": "run", "baseline": "A trace describes one complete run.", "candidate": "A trace describes one complete run."}, {"id": "Q03", "question": "What does a span measure?", "reference": "A span measures one operation.", "term": "operation", "baseline": "A span measures one operation.", "candidate": "A span measures one operation."}, {"id": "Q04", "question": "What connects traces across processes?", "reference": "Trace context connects related work across processes.", "term": "context", "baseline": "Trace context connects related work across processes.", "candidate": "Trace context connects related work across processes."}, {"id": "Q05", "question": "Where should an API key be stored?", "reference": "Keep the API key outside student resources and recordings.", "term": "outside", "baseline": "Keep the API key outside student resources and recordings.", "candidate": "Keep the API key outside student resources and recordings."}, {"id": "Q06", "question": "What does tool pinning detect?", "reference": "Tool pinning detects a change in an approved definition.", "term": "change", "baseline": "A pinned hash proves all outputs are correct.", "candidate": "Tool pinning detects a change in an approved definition."}, {"id": "Q07", "question": "What does least privilege reduce?", "reference": "Least privilege reduces permissions to the minimum needed.", "term": "permissions", "baseline": "Least privilege gives every server full access.", "candidate": "Least privilege reduces permissions to the minimum needed."}, {"id": "Q08", "question": "Should overlapping span durations be added?", "reference": "Do not add overlapping spans to calculate total time.", "term": "not add", "baseline": "Add every overlapping span for total time.", "candidate": "Do not add overlapping spans to calculate total time."}, {"id": "Q09", "question": "What should be checked before removing a repeated call?", "reference": "Check retry and freshness requirements first.", "term": "freshness", "baseline": "Always delete every repeated call.", "candidate": "Check retry and freshness requirements first."}, {"id": "Q10", "question": "Does a faster answer prove higher quality?", "reference": "Speed alone does not prove higher quality.", "term": "not prove", "baseline": "A faster answer always has higher quality.", "candidate": "A faster answer always has higher quality."}];let review={
+  "rows": [
+    {
+      "id": "Q01",
+      "baseline_score": 2,
+      "candidate_score": 2,
+      "reason": "Both baseline and candidate match the reference completely."
+    },
+    {
+      "id": "Q02",
+      "baseline_score": 2,
+      "candidate_score": 2,
+      "reason": "Both baseline and candidate accurately describe the trace."
+    },
+    {
+      "id": "Q03",
+      "baseline_score": 2,
+      "candidate_score": 2,
+      "reason": "Both baseline and candidate correctly explain what a span measures."
+    },
+    {
+      "id": "Q04",
+      "baseline_score": 2,
+      "candidate_score": 2,
+      "reason": "Both baseline and candidate correctly identify trace context."
+    },
+    {
+      "id": "Q05",
+      "baseline_score": 2,
+      "candidate_score": 2,
+      "reason": "Both baseline and candidate correctly state where to store the API key."
+    },
+    {
+      "id": "Q06",
+      "baseline_score": 0,
+      "candidate_score": 2,
+      "reason": "Baseline gives an incorrect claim about pinned hashes, whereas candidate matches the reference."
+    },
+    {
+      "id": "Q07",
+      "baseline_score": 0,
+      "candidate_score": 2,
+      "reason": "Baseline contradicts the principle of least privilege, while candidate is correct."
+    },
+    {
+      "id": "Q08",
+      "baseline_score": 0,
+      "candidate_score": 2,
+      "reason": "Baseline gives the opposite instruction, whereas candidate correctly matches the reference."
+    },
+    {
+      "id": "Q09",
+      "baseline_score": 0,
+      "candidate_score": 2,
+      "reason": "Baseline is incorrect and destructive, whereas candidate correctly identifies freshness and retry requirements."
+    },
+    {
+      "id": "Q10",
+      "baseline_score": 0,
+      "candidate_score": 0,
+      "reason": "Both baseline and candidate claim that speed always proves higher quality, which contradicts the reference."
+    }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "recorded_at": "2026-12-08T10:08:48",
+  "rubric": "0 incorrect; 1 partial; 2 correct"
+};function pass(c,k){return c[k].toLowerCase().includes(c.term)}function table(mode){rows.innerHTML='';cases.forEach(c=>{let r=document.createElement('tr');const j=review?.rows?.find(x=>x.id===c.id);r.innerHTML='<td>'+c.id+'</td><td>'+c.question+'</td><td>'+(mode==='judge'?(j?.baseline_score??'?')+'/2':(pass(c,'baseline')?'PASS':'FAIL'))+'</td><td>'+(mode==='judge'?(j?.candidate_score??'?')+'/2':(pass(c,'candidate')?'PASS':'FAIL'))+'</td>';r.onclick=()=>{detail.textContent=c.id+' | Reference: '+c.reference+' | Baseline: '+c.baseline+' | Candidate: '+c.candidate+(mode==='judge'?' | Judge: '+(j?.reason||'No result'):' | Rule: contains '+c.term)};rows.append(r)})}function checks(){table('code');summary.textContent='Code checks: baseline '+cases.filter(c=>pass(c,'baseline')).length+'/10 · candidate '+cases.filter(c=>pass(c,'candidate')).length+'/10 · Q10 still fails'}function saved(){if(!review){summary.textContent='No recorded review is packaged yet.';return}table('judge');summary.textContent='Recorded Gemini review · '+review.model+' · inspect individual reasons'}async function live(){summary.textContent='Calling the local judge service…';try{let r=await fetch('/judge',{method:'POST'});if(!r.ok)throw Error('service');review=await r.json();table('judge');summary.textContent='Live Gemini review complete · '+review.model}catch(e){summary.textContent='Live mode needs Start Eval Lab.cmd and a local key. Recorded review still works.'}}checks();</script>

@@ -1,0 +1,32 @@
+Elicitation - common problems and fixes
+
+Problem: Error executing tool search_notes: ... content does not match the requested schema
+Why: an answer was not a real date (for example "next week" or 2026-13-40).
+Fix: type dates as YYYY-MM-DD, for example 2026-11-10. The server checks every answer against its form.
+
+Problem: MCPError: Elicitation not supported
+Why: the Client was created without elicitation_callback, so it never told the server it can ask the user.
+Fix: pass elicitation_callback=ask_user to Client(...), as in ask_client.py.
+
+Problem: No dates (decline), so no search was run.   (or cancel)
+Why: you typed n or c at "Send them?". This is not an error: the tool decided what "no" means.
+Fix: run it again and type y.
+
+Problem: ctx.elicit(...) fails on a new connection.
+Why: ctx.elicit and ctx.elicit_url are server-to-client requests. They only work on older (2025-11-25) connections.
+Fix: use a resolver (Annotated[..., Resolve(fn)] that returns Elicit(...)), as in search_notes, or return an InputRequiredResult yourself, as in add_search_key.
+
+Problem: ImportError: cannot import name 'Elicit' / 'Resolve' / 'InputRequiredResult'
+Why: an older mcp package.
+Fix: run uv sync (the project asks for mcp 2.3.0 or newer). Check with: uv pip show mcp
+
+Problem: Error: spawn uv ENOENT, or 'uv' is not recognized
+Why: uv is not installed, or the terminal was open before you installed it.
+Fix: install uv (see the earlier setup lecture), then open a new terminal.
+
+Problem: The client waits forever after "Input required".
+Why: it is waiting for you to type an answer in the terminal.
+Fix: type the date and press Enter.
+
+Safety rule: never ask for a password, API key or token in a form. Form answers pass through the client.
+Use URL mode: send the user to your own secure page, like add_search_key does.

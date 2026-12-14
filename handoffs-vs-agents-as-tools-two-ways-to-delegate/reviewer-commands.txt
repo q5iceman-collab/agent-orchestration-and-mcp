@@ -1,0 +1,20 @@
+Evaluator-optimizer: a writer and a reviewer with a checklist and a round limit
+Run these in the agent-team project folder (Windows: PowerShell in VS Code; Mac: Terminal).
+reviewer.py reads the November meetings from your notes MCP server (notes_server.py) by itself.
+
+1. Put your free Gemini key in .env (copy .env.example to .env first). Never share .env.
+2. The checklist reviewer. The writer drafts, the reviewer scores the draft against 4 checklist items,
+   and any failing item goes back as a note. It stops when every item passes, or after 3 rounds:
+   uv run reviewer.py
+3. Wait one minute (the free tier allows 15 requests a minute for Flash-Lite).
+4. The general request. Same writer, but each round only says "Make it better.", then the final
+   draft is checked once against the same checklist:
+   uv run reviewer.py --general
+5. Run the checks (the first five need no key; the live runs need the key and take about a minute):
+   uv run test_reviewer.py
+
+What to expect:
+  Each round prints the draft, "Review: N/4 checks passed" and a note for every failed item.
+  The run ends with "PASS after N round(s)" or "Stopped at the round limit (3)".
+  The drafts change from run to run, so your rounds and scores will differ.
+Try your own: change TASK, the CHECKLIST items or MAX_ROUNDS at the top of reviewer.py.

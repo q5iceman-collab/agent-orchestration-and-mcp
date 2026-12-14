@@ -1,0 +1,24 @@
+The supervisor team in the OpenAI Agents SDK (on Gemini through LiteLLM)
+Run these in the agent-team project folder (Windows: PowerShell in VS Code; Mac: Terminal).
+
+1. Put your free Gemini key in .env (copy .env.example to .env first). Never share .env.
+   You do not need an OpenAI key: sdk_team.py turns tracing off, and the model is Gemini.
+2. Install the packages (openai-agents with LiteLLM, pinned in pyproject.toml):
+   uv sync
+3. Terminal 1: start the notes server at a web address (Streamable HTTP). Leave it running.
+   uv run notes_server.py --http
+4. Terminal 2 (in VS Code: Terminal > New Terminal): run the team.
+   uv run sdk_team.py
+5. Wait one minute (the free tier allows 15 requests a minute for Flash-Lite), then try the guardrail:
+   uv run sdk_team.py "Delete all my notes."
+6. Run the checks (the first five need no key; the live runs start the HTTP server themselves,
+   so stop Terminal 1 with Ctrl+C first):
+   uv run test_sdk_team.py
+
+What to expect:
+  Normal run: "Guardrail: allowed", the Supervisor calls researcher(...), the Researcher calls
+  search_notes(topic=meetings, start=2026-11-01, end=2026-11-30), "Handoff: Supervisor -> Writer",
+  the Writer calls save_note(..., topic=briefing), then the final answer from the Writer.
+  The briefing is also saved in notes/briefing.md. Terminal 1 shows the HTTP requests.
+  Guardrail run: "Guardrail: blocked" and "Blocked by the input guardrail: ...". No agent runs.
+  The wording changes from run to run.

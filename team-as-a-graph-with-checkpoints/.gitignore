@@ -1,0 +1,4 @@
+__pycache__/
+.venv/
+.env
+lecture37-checkpoints.sqlite*

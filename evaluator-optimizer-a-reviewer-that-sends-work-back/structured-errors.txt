@@ -1,0 +1,35 @@
+If something does not work
+
+- The Inspector cannot connect.
+  Check that you ran the command from the folder that contains notes_server.py,
+  and that uv is on your PATH. See inspector-errors.txt for the usual fixes.
+
+- tools/list shows save_note, but there is no output schema.
+  Open notes_server.py and check that save_note is annotated to return SaveResult,
+  not str, and that the SaveResult class sits above the tool.
+
+- The good call returns a sentence, but no named fields.
+  You are looking at the text view. In the Inspector, also open the structured
+  content (or structured result) for the call. test_structured.py prints
+  structuredContent in the terminal.
+
+- Empty text does not show a useful error.
+  The tool should raise ToolError("Please give the note text, then try save_note again.").
+  A bare Exception hides the message from the model. Use ToolError, not a generic crash.
+
+- test_structured.py says FAIL.
+  Run it from this folder with: uv run test_structured.py
+  Read the SCHEMA / SAVE / ERROR lines to see which check failed.
+
+- Claude Desktop does not list research-notes.
+  Confirm you edited the right config file (claude-desktop-locations.txt),
+  the JSON is valid (no missing comma), cwd points at this folder, and you fully
+  quit Claude Desktop (not just close the window) before opening it again.
+
+- Claude is connected, but it never calls save_note.
+  Ask in a new chat, and name the task clearly: "Use the research notes server to
+  save a note about tea: I like oolong in the afternoon."
+
+- A sign-in window appears in Claude Desktop.
+  Sign in with your own free Claude account first, then retry. Never paste keys
+  into the config file.

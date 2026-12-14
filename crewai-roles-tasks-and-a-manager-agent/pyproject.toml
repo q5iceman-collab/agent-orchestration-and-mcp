@@ -1,0 +1,10 @@
+[project]
+name = "crewai-mcp-hierarchical-demo"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = [
+  "crewai-tools[mcp]==1.15.50",
+  "crewai[google-genai]>=1.15.50,<2.0.0",
+  "mcp>=1.30.0,<2.0.0",
+  "python-dotenv>=1.0.0,<2.0.0",
+]

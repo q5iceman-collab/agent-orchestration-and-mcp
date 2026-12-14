@@ -1,0 +1,28 @@
+Get Listed in the Official MCP Registry - the facts behind the lecture
+=====================================================================
+Checked 2026-12-05 against modelcontextprotocol.io/registry (about, quickstart, remote-servers, authentication,
+versioning, faq), the Registry openapi.yaml, the server.json schema 2025-12-11 and mcp-publisher v1.8.21.
+
+- The official MCP Registry (registry.modelcontextprotocol.io) is in preview. It stores metadata (server.json), not code.
+- It is meant to be read mainly by aggregators such as marketplaces; apps usually read those, not the Registry directly.
+- server.json must have name, description and version. description: 1-100 characters.
+  name: reverse-DNS namespace, one slash, e.g. io.github.username/server.
+- remotes: where to connect. type "streamable-http" (or the deprecated "sse"), url must be public.
+  headers can list what clients must send; "isSecret": true means it's secret. Never put the value in the file.
+- packages: for servers people install (npm, pypi, nuget, oci, mcpb). Each type has its own ownership check,
+  e.g. PyPI needs a line "mcp-name: io.github.username/server" in the package README.
+- GitHub sign-in (mcp-publisher login github) lets you publish names under io.github.<your username>/.
+  DNS or HTTP sign-in lets you use your own domain (com.example/...).
+- The Registry checks that you control the namespace. It does NOT check that you control a remote URL,
+  and it does NOT scan code (package registries and aggregators do that).
+- Version strings must be unique per publish; published metadata can't be changed. Version ranges (^1.2, 1.x) are refused.
+- mcp-publisher validate sends your file to the Registry's validate endpoint and reports every problem. It publishes nothing.
+- Status "deleted" hides a version from listings; it is never permanently removed.
+- API: GET /v0.1/servers?search=<name part>&version=latest  (search needs 3+ characters; results include
+  _meta "io.modelcontextprotocol.registry/official": status, publishedAt, isLatest).
+
+Before you trust a listed server:
+  1. The namespace matches the owner you expect (io.github.X = GitHub account X; com.example = example.com).
+  2. The repository opens real code from that same owner.
+  3. Status is active, and it's the latest version.
+  4. It asks only for the secrets it really needs.

@@ -1,0 +1,47 @@
+Protect Your Server with OAuth - common problems, what they look like, and the fix
+
+docker : The term 'docker' is not recognized   /   command not found: docker
+  Docker Desktop is not installed, or the terminal was opened before the install. Install it, then open a new terminal.
+
+error during connect ... dockerDesktopLinuxEngine ... / Cannot connect to the Docker daemon
+  Docker Desktop is not running. Open it from the Start menu (Mac: Applications) and wait for Engine running.
+
+WSL 2 is not installed / Virtualization is not enabled (Windows)
+  Let the Docker installer set up WSL 2 and restart. If it still fails, run  wsl --install  in an admin PowerShell and restart,
+  and turn on virtualization in the BIOS/UEFI settings if Docker asks for it.
+
+required variable KC_ADMIN_PASSWORD is missing a value: set it in .env
+  You have no .env file yet. Copy .env.example to .env and set KC_ADMIN_PASSWORD (step 1 in oauth-commands.txt).
+
+Bind for 127.0.0.1:8080 failed: port is already allocated
+  Something else uses port 8080, maybe an earlier Keycloak. Run docker compose down, or stop the other program.
+
+docker compose up -d --wait ends with "unhealthy" or takes very long
+  The first start downloads the image. Run it again; if it still fails, read the log: docker compose logs keycloak
+
+httpx2.ConnectError when starting  uv run notes_server.py --auth
+  The server asks Keycloak for its keys at startup. Start Keycloak first (docker compose up -d --wait).
+
+error while attempting to bind on address ('127.0.0.1', 8000)
+  Another server (or the test) already uses port 8000. Press Ctrl+C in that window. The test starts its own server.
+
+knock.py: httpx2.ConnectError
+  The notes server is not running. Start  uv run notes_server.py --auth  in another window.
+
+knock.py: KeyError: 'www-authenticate' (you got 200 or 406 instead of 401)
+  The server was started without --auth. Stop it and start  uv run notes_server.py --auth.
+
+The browser does not open, or shows "Invalid parameter: redirect_uri" / "invalid_scope"
+  Use the realm file from this lecture: docker compose down, then docker compose up -d --wait (it imports keycloak/notes-demo-realm.json).
+  The login page must come from localhost:8080 and send you back to http://127.0.0.1:3030/callback.
+
+OSError ... address already in use (port 3030)
+  An earlier login_client.py is still waiting. Close that window or press Ctrl+C there, then try again.
+
+Invalid username or password
+  Use the demo user: student / demo-pass-123 (not the admin account).
+
+401 after it worked before
+  Tokens live 5 minutes. login_client.py logs in again each run, so just run it again.
+
+Never post your .env file, an admin password or a full token in the Q&A.

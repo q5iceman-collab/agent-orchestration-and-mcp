@@ -1,0 +1,67 @@
+{
+  "rows": [
+    {
+      "id": "Q01",
+      "baseline_score": 2,
+      "candidate_score": 2,
+      "reason": "Both baseline and candidate match the reference completely."
+    },
+    {
+      "id": "Q02",
+      "baseline_score": 2,
+      "candidate_score": 2,
+      "reason": "Both baseline and candidate accurately describe the trace."
+    },
+    {
+      "id": "Q03",
+      "baseline_score": 2,
+      "candidate_score": 2,
+      "reason": "Both baseline and candidate correctly explain what a span measures."
+    },
+    {
+      "id": "Q04",
+      "baseline_score": 2,
+      "candidate_score": 2,
+      "reason": "Both baseline and candidate correctly identify trace context."
+    },
+    {
+      "id": "Q05",
+      "baseline_score": 2,
+      "candidate_score": 2,
+      "reason": "Both baseline and candidate correctly state where to store the API key."
+    },
+    {
+      "id": "Q06",
+      "baseline_score": 0,
+      "candidate_score": 2,
+      "reason": "Baseline gives an incorrect claim about pinned hashes, whereas candidate matches the reference."
+    },
+    {
+      "id": "Q07",
+      "baseline_score": 0,
+      "candidate_score": 2,
+      "reason": "Baseline contradicts the principle of least privilege, while candidate is correct."
+    },
+    {
+      "id": "Q08",
+      "baseline_score": 0,
+      "candidate_score": 2,
+      "reason": "Baseline gives the opposite instruction, whereas candidate correctly matches the reference."
+    },
+    {
+      "id": "Q09",
+      "baseline_score": 0,
+      "candidate_score": 2,
+      "reason": "Baseline is incorrect and destructive, whereas candidate correctly identifies freshness and retry requirements."
+    },
+    {
+      "id": "Q10",
+      "baseline_score": 0,
+      "candidate_score": 0,
+      "reason": "Both baseline and candidate claim that speed always proves higher quality, which contradicts the reference."
+    }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "recorded_at": "2026-12-08T10:08:48",
+  "rubric": "0 incorrect; 1 partial; 2 correct"
+}

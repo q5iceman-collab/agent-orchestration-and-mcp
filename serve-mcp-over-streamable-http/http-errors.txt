@@ -1,0 +1,34 @@
+Serve MCP over Streamable HTTP - common problems, what they look like, and how to fix them
+
+1) ERROR: [Errno 98] error while attempting to bind on address ('127.0.0.1', 8000): address already in use
+   (Windows says [Errno 10048] ... only one usage of each socket address)
+   Something already listens on port 8000, often the server from an earlier run, or test_http.py.
+   Find the other window and press Ctrl+C there, or close it. Then start the server again.
+
+2) http_client.py ends with: httpx2.ConnectError: All connection attempts failed
+   The server is not running. Start it first in another window: uv run notes_server.py --http
+
+3) The Inspector connects, but the card shows an older MCP version instead of 2026-07-28, and the Protocol tab starts with initialize
+   The Inspector uses the legacy era by default. Start it with --protocol-era modern (see http-commands.txt),
+   or open Server Settings and set Protocol Era to modern. The server answers both eras, so legacy also works.
+
+4) The Inspector page says it is not authorized, or shows no servers
+   Open the full link the Inspector printed (it ends with MCP_INSPECTOR_API_TOKEN=...). Do not type localhost:6274 by hand.
+
+5) 400 Bad Request with code -32020 (HeaderMismatch)
+   A hand-made request has an Mcp-Method or Mcp-Name header that does not match the JSON body.
+   Make the headers match the body exactly: Mcp-Method = "method", Mcp-Name = params.name (tools) or params.uri (resources).
+
+6) 403 Forbidden: Invalid Origin header
+   The request came from a web page on another site. The server checks the Origin header to stop DNS rebinding attacks.
+   Call it from the Inspector, Python or curl instead. Do not turn this check off.
+
+7) 400 Bad Request: Missing session ID, or a GET to /mcp fails
+   The request had no MCP-Protocol-Version: 2026-07-28 header, so the server treated it as an old-style (legacy) client.
+   Add the header. In 2026-07-28 every message is a POST, and there is no session and no GET stream.
+
+8) npx is not recognized, or the Inspector says your Node.js is too old
+   Install Node.js 22.23.4 or newer, 24.22.1 or newer, or 26.12.1 or newer (the current LTS from nodejs.org), then open a new window.
+
+9) Tea notes shows only one line
+   That is fine: the Oolong line appears only after you save it with save_note in the Inspector.

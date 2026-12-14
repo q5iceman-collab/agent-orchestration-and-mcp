@@ -1,0 +1,30 @@
+One agent or a team? The five-question checklist
+
+Ask these five questions before you build a team of agents:
+
+1. Does one agent fall short?
+   Try one agent first. If it already gives a good answer, stop there.
+2. Can the work split into parts that run at the same time, without sharing every detail?
+   Parts that depend on each other, or need the same context, suit one agent better.
+3. Is there more information than one agent's context window can hold?
+4. Does the job need many tools?
+5. Is the answer worth many times the tokens?
+   Anthropic measured about 15 times the tokens of a chat for its multi-agent research system.
+
+How to decide: question 1 must be yes, plus most of the others. If not, use one agent.
+
+Example from the lecture (the Monday briefing question):
+  1. No, one agent covered all 5 facts.   2. Yes, but the two parts are tiny.
+  3. No, the notes are short.             4. No, two tools.
+  5. No, it is a quick briefing.          Decision: one agent.
+
+Sources
+- Anthropic, "How we built our multi-agent research system" (June 13, 2025):
+  agents use about 4x more tokens than chat interactions, multi-agent systems about 15x.
+  Multi-agent systems need tasks valuable enough to pay for it; tasks where all agents share
+  the same context or have many dependencies are not a good fit; they excel at heavy
+  parallelization, information that exceeds one context window, and many complex tools.
+  https://www.anthropic.com/engineering/multi-agent-research-system
+- Anthropic, "Building effective agents": find the simplest solution possible, and only
+  increase complexity when needed.
+  https://www.anthropic.com/engineering/building-effective-agents

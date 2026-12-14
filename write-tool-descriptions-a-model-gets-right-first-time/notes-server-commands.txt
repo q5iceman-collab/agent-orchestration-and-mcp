@@ -1,0 +1,32 @@
+Research Notes server: every command from the lecture
+Run these from this folder (the one with notes_server.py and pyproject.toml).
+They are the same on Windows (PowerShell) and Mac (Terminal).
+
+1. Get the project ready (installs the MCP Python SDK v2 from pyproject.toml)
+   uv sync
+
+   Starting a new project of your own instead?
+   uv init my-server
+   cd my-server
+   uv add "mcp>=2.3.0"
+
+2. Open the server in the Inspector (web page)
+   npx -y @modelcontextprotocol/inspector@2.17.0 uv run notes_server.py
+   Then open the link it prints, flip the switch to connect, open Tools,
+   pick save_note, fill topic and text, and click Execute Tool.
+
+3. The same checks without a browser (command-line mode)
+   List the tools and their input schema:
+   npx -y @modelcontextprotocol/inspector@2.17.0 --cli uv run notes_server.py --method tools/list
+
+   Call save_note:
+   npx -y @modelcontextprotocol/inspector@2.17.0 --cli uv run notes_server.py --method tools/call --tool-name save_note --tool-arg topic=coffee --tool-arg "text=Cold brew steeps for about twelve hours."
+
+   Expected result text: Saved your note to notes/coffee.md.
+
+4. A quick PASS / FAIL check with no Node.js at all
+   uv run test_notes_server.py
+
+5. See your notes
+   Windows:  type notes\coffee.md
+   Mac:      cat notes/coffee.md

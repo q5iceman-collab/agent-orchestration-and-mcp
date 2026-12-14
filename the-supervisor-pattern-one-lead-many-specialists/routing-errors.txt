@@ -1,0 +1,25 @@
+Common problems with router.py
+
+503 UNAVAILABLE "This model is currently experiencing high demand"
+  The free tier is busy. router.py waits and tries again up to 4 times. If it still fails, wait a minute and run it again.
+
+The hard request takes a long time (up to a minute or more)
+  Normal. The bigger model thinks before it answers, and the free tier can be slow. Let it finish.
+
+429 RESOURCE_EXHAUSTED
+  The free tier allows only a few requests per minute. One run of router.py makes about 5 model calls. Wait a minute, then run it again.
+
+404 NOT_FOUND "models/gemini-... is not found"
+  That model name is not available on your key. Pick a model from ai.google.dev/gemini-api/docs/models and change SMALL or BIG at the top of router.py.
+
+Route: NOTES, but "No saved topic matches this request."
+  The request must contain a note topic word, like tea, coffee or meetings (the files in the notes folder).
+
+Every request goes to HARD
+  HARD is the safe default when the classifier's reply is not exactly one of EASY, HARD or NOTES. Run it again, or make the classifier prompt stricter.
+
+Missing key / "API key not valid" / 400 or 403
+  Your .env has no GEMINI_API_KEY, or the key is wrong. Copy .env.example to .env and paste your key.
+
+"No module named google" or "dotenv" or "mcp"
+  Run the command with uv run inside the project folder, so uv uses the project's packages.

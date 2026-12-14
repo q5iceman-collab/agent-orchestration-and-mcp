@@ -1,0 +1,26 @@
+Common problems with delegate.py
+
+429 RESOURCE_EXHAUSTED "Generate content requests per minute limit exceeded on Free Tier"
+  The free tier allows 15 requests a minute for gemini-3.5-flash-lite. One run makes about 5 calls.
+  Wait a minute, then run again.
+
+503 UNAVAILABLE
+  The model is busy for a moment. Wait a minute and run again.
+
+The front desk answers the notes question itself (no "calls ..." line)
+  The model chose not to use its tool this time. Run it again, or make the question mention "my notes".
+
+"Run uv run delegate.py handoff and uv run delegate.py tools first."
+  compare reads the two saved transcripts. Run both versions first, a minute apart.
+
+"No module named google", "dotenv" or "mcp"
+  Run the command with uv run inside the project folder, so uv uses the project's packages.
+
+ModuleNotFoundError: No module named 'lead'
+  delegate.py imports helpers from lead.py. Keep both files in the same project folder.
+
+The notes server does not start (FileNotFoundError: uv)
+  delegate.py starts notes_server.py with uv. Run it from the project folder.
+
+Missing key / "API key not valid" / 400 or 403
+  Your .env has no GEMINI_API_KEY, or the key is wrong. Copy .env.example to .env and paste your key.

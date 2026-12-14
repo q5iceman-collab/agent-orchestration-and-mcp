@@ -1,0 +1,30 @@
+Get Listed in the Official MCP Registry - common problems
+=========================================================
+"mcp-publisher is not recognized" (Windows)
+  You're not in the folder with mcp-publisher.exe. Run .\mcp-publisher.exe, or move it into a folder on your PATH.
+
+422 "expected length <= 100" at body.description
+  The description is longer than 100 characters. Shorten it.
+
+422 about "name"
+  The name needs exactly one slash, like io.github.your-username/research-notes, and only letters, numbers, dots, dashes and underscores.
+
+"You do not have permission to publish this server"
+  With GitHub sign-in, the name must start with io.github.YOUR-GITHUB-USERNAME/ (your own account).
+  Note: mcp-publisher login github can't publish under an organization namespace yet.
+
+"Invalid or expired Registry JWT token"
+  Your sign-in expired. Run mcp-publisher login github again.
+
+Publishing the same version twice fails
+  Every publish needs a new "version". Published versions can't be changed.
+
+Validate says valid, but apps can't connect
+  The Registry doesn't test your address. Use a permanent https address that works from the internet,
+  not a quick tunnel (its address changes) and not localhost.
+
+check_listing.py: "No servers found"
+  Searches need at least 3 characters, and match the name only.
+
+check_listing.py: connection error
+  You need internet access. The script only reads the public Registry API.

@@ -1,0 +1,11 @@
+SHARED WORKSPACE — STUDENT DEMO
+
+1. Read the Resource Guide PDF.
+2. Copy .env.example and rename the copy to .env.
+3. Open .env in Notepad and add your own Gemini API key after GEMINI_API_KEY=. Save the file.
+4. Double-click Run-Demo.bat.
+
+Keep .env private and do not upload it. The demo uses an internet connection and your Gemini API account. Check current pricing and limits before running.
+
+This folder contains a Windows executable, so no Python installation is needed for steps 1-4.
+The python-source folder holds the Python code shown in the lecture. To run it from source, follow python-source\README.txt.

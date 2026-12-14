@@ -1,0 +1,105 @@
+{
+  "project": "AI Research Newsroom",
+  "stage": "foundation",
+  "sdk": {
+    "package": "mcp",
+    "version": "2.3.0",
+    "server_api": "MCPServer",
+    "client_api": "Client"
+  },
+  "model_id": "gemini-3.5-flash-lite",
+  "topic": "How do MCP tools support a research team?",
+  "roles": {
+    "editor": {
+      "job": "Plan angles, dispatch researchers, request review, approve publication",
+      "servers": [
+        "workspace",
+        "publishing"
+      ]
+    },
+    "researcher": {
+      "job": "Find sources and save attributed findings",
+      "servers": [
+        "search",
+        "fetch",
+        "notes",
+        "workspace"
+      ]
+    },
+    "writer": {
+      "job": "Draft from findings and retain source citations",
+      "servers": [
+        "notes",
+        "workspace"
+      ]
+    },
+    "fact_checker": {
+      "job": "Check claims against sources and return specific revisions",
+      "servers": [
+        "search",
+        "fetch",
+        "workspace"
+      ],
+      "agent_protocol": "A2A (later integration)"
+    }
+  },
+  "servers": {
+    "search": {
+      "module": "servers/search.py",
+      "purpose": "Wikipedia and arXiv discovery",
+      "status": "planned"
+    },
+    "fetch": {
+      "module": null,
+      "purpose": "Official Fetch adapter (version and compatibility checked at assembly)",
+      "status": "planned"
+    },
+    "notes": {
+      "module": "servers/notes.py",
+      "purpose": "Attributed research notes",
+      "status": "planned"
+    },
+    "workspace": {
+      "module": "servers/workspace.py",
+      "purpose": "Shared findings and drafts",
+      "status": "planned"
+    },
+    "publishing": {
+      "module": "servers/publishing.py",
+      "purpose": "Save an approved cited Markdown briefing",
+      "status": "planned"
+    }
+  },
+  "budgets": {
+    "max_model_steps": 8,
+    "max_review_rounds": 2,
+    "max_output_tokens_per_call": 768
+  },
+  "checkpoints": [
+    {
+      "name": "Foundation",
+      "pass_when": "Folders, config and SDK probe pass",
+      "status": "current"
+    },
+    {
+      "name": "Servers",
+      "pass_when": "Each business server passes Inspector checks",
+      "status": "not built"
+    },
+    {
+      "name": "First draft",
+      "pass_when": "Editor runs researchers and writer",
+      "status": "not built"
+    },
+    {
+      "name": "Reviewed draft",
+      "pass_when": "A2A review, trace and eval run on team outputs",
+      "status": "not built"
+    },
+    {
+      "name": "New topic",
+      "pass_when": "Cited briefing plus trace, eval and measured budget",
+      "status": "not built"
+    }
+  ]
+}

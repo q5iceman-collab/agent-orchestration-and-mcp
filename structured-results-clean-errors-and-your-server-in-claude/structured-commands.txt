@@ -1,0 +1,46 @@
+Research Notes — structured results and clean errors (Windows first)
+
+1. Open a terminal in this folder (the one that contains notes_server.py).
+
+2. Start the Inspector (same command as earlier lectures):
+
+   npx -y @modelcontextprotocol/inspector@2.17.0 uv run notes_server.py
+
+   On macOS or Linux, the command is the same.
+
+3. In the Inspector, click Connect. Open the Tools tab and click save_note.
+   You should see an output schema with four fields: topic, file, note_count, and message.
+
+4. A good call: set topic to coffee, set text to "Oat milk is popular in cafes.", click Run Tool.
+   You should get a typed result with those four named fields, and the note should appear in notes/coffee.md.
+
+5. A recoverable error: clear the text (leave it empty) and click Run Tool again.
+   You should see an error that says: Please give the note text, then try save_note again.
+
+6. Optional, no Inspector: from this folder run
+
+   uv run test_structured.py
+
+   It should print PASS: typed result and clean error work
+
+7. Use the same server in Claude Desktop.
+   Open the Claude Desktop config (see claude-desktop-locations.txt), and add a research-notes
+   entry next to any servers you already have. Windows example (change the cwd path to this folder):
+
+   "research-notes": {
+     "command": "uv",
+     "args": ["run", "notes_server.py"],
+     "cwd": "C:\\mcp-demo\\research-notes"
+   }
+
+   macOS example:
+
+   "research-notes": {
+     "command": "uv",
+     "args": ["run", "notes_server.py"],
+     "cwd": "/Users/YOU/mcp-demo/research-notes"
+   }
+
+   Save the file, fully quit Claude Desktop, and open it again. In a new chat, ask:
+   "Save a note about tea: I like oolong in the afternoon."
+   Claude should call save_note and come back with the typed result.

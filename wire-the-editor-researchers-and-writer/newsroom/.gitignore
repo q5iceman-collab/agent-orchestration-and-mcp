@@ -1,0 +1,8 @@
+.venv/
+.tools/
+.inspector-state/
+.inspector-session.json
+.env
+__pycache__/
+workspace/*.sqlite3*
+outputs/*

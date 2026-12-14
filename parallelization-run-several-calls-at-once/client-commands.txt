@@ -1,0 +1,12 @@
+Talk to Any Server with the Python Client - commands
+
+Windows (PowerShell) and Mac (Terminal), in the project folder:
+
+1. Install the packages (once):
+   uv sync
+
+2. Run the Python client:
+   uv run client_demo.py
+
+3. Check it without watching the screen:
+   uv run test_client.py

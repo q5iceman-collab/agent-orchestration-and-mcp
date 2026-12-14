@@ -1,0 +1,327 @@
+{
+  "data": [
+    {
+      "traceID": "152a9a41febac25719c0db0568271b05",
+      "spans": [
+        {
+          "traceID": "152a9a41febac25719c0db0568271b05",
+          "spanID": "c474c5f96c65ec3e",
+          "operationName": "source.read",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "152a9a41febac25719c0db0568271b05",
+              "spanID": "09b472926240f19c"
+            }
+          ],
+          "startTime": 1796742061629002,
+          "duration": 250461,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "course-tracing"
+            },
+            {
+              "key": "course.fixture",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "152a9a41febac25719c0db0568271b05",
+          "spanID": "09b472926240f19c",
+          "operationName": "mcp.call_tool",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "152a9a41febac25719c0db0568271b05",
+              "spanID": "fc56a4b11cf6867a"
+            }
+          ],
+          "startTime": 1796742061626645,
+          "duration": 2274195,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "course-tracing"
+            },
+            {
+              "key": "course.duplicate_candidate",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "key": "tool.name",
+              "type": "string",
+              "value": "read_source"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "152a9a41febac25719c0db0568271b05",
+          "spanID": "a786b044b42713a9",
+          "operationName": "source.read",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "152a9a41febac25719c0db0568271b05",
+              "spanID": "179dea17c35e5b19"
+            }
+          ],
+          "startTime": 1796742065916266,
+          "duration": 250345,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "course-tracing"
+            },
+            {
+              "key": "course.fixture",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "152a9a41febac25719c0db0568271b05",
+          "spanID": "179dea17c35e5b19",
+          "operationName": "mcp.call_tool",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "152a9a41febac25719c0db0568271b05",
+              "spanID": "fc56a4b11cf6867a"
+            }
+          ],
+          "startTime": 1796742065914634,
+          "duration": 257917,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "course-tracing"
+            },
+            {
+              "key": "course.duplicate_candidate",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "tool.name",
+              "type": "string",
+              "value": "read_source"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "152a9a41febac25719c0db0568271b05",
+          "spanID": "fc56a4b11cf6867a",
+          "operationName": "agent.researcher",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "152a9a41febac25719c0db0568271b05",
+              "spanID": "8dbc9da82076780e"
+            }
+          ],
+          "startTime": 1796742061626579,
+          "duration": 4548308,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "course-tracing"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "152a9a41febac25719c0db0568271b05",
+          "spanID": "686eccf3627dc6cf",
+          "operationName": "model.generate",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "152a9a41febac25719c0db0568271b05",
+              "spanID": "fba78620b0e3fd12"
+            }
+          ],
+          "startTime": 1796742066176471,
+          "duration": 803951,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "course-tracing"
+            },
+            {
+              "key": "gen_ai.request.model",
+              "type": "string",
+              "value": "gemini-3.5-flash-lite"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "152a9a41febac25719c0db0568271b05",
+          "spanID": "fba78620b0e3fd12",
+          "operationName": "agent.writer",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "152a9a41febac25719c0db0568271b05",
+              "spanID": "8dbc9da82076780e"
+            }
+          ],
+          "startTime": 1796742066176436,
+          "duration": 805850,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "course-tracing"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "152a9a41febac25719c0db0568271b05",
+          "spanID": "8dbc9da82076780e",
+          "operationName": "newsroom.run",
+          "references": [],
+          "startTime": 1796742060094302,
+          "duration": 7067909,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "course-tracing"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "mcp-source",
+          "tags": [
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "2eb37bff-526b-4ead-af20-9c230657882a"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "python"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.46.1"
+            }
+          ]
+        },
+        "p2": {
+          "serviceName": "newsroom-team",
+          "tags": [
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "b44819a8-9c22-403d-ba94-1eac7e5e903d"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "python"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.46.1"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}

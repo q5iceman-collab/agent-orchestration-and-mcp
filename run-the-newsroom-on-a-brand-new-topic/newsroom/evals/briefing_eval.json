@@ -1,0 +1,15 @@
+{
+  "about": "The eval set for one briefing. Code checks are exact; the judge scores 0, 1 or 2.",
+  "code_checks": [
+    {"id": "C1", "check": "has_citations", "expect": "at least one [n] marker"},
+    {"id": "C2", "check": "sources_listed", "expect": "every [n] in the text has a URL in ## Sources"},
+    {"id": "C3", "check": "notes_linked", "expect": "every linked note's source URL appears in the draft"},
+    {"id": "C4", "check": "no_note_ids", "expect": "no note IDs in the text"},
+    {"id": "C5", "check": "short", "expect": "350 words or fewer"}
+  ],
+  "judge_questions": [
+    {"id": "J1", "question": "Does the briefing answer the topic?"},
+    {"id": "J2", "question": "Is every claim backed by the findings it cites?"},
+    {"id": "J3", "question": "Is it clear and easy to read for a beginner?"}
+  ]
+}

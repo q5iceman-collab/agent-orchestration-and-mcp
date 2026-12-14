@@ -1,0 +1,77 @@
+Elicitation messages on the 2026-07-28 spec (captured from the demo with mcp 2.3.0, shortened)
+
+1. The client calls search_notes with a topic and no dates. The server answers with input required and a form:
+{
+  "resultType": "input_required",
+  "inputRequests": {
+    "__main__:ask_dates": {
+      "method": "elicitation/create",
+      "params": {
+        "mode": "form",
+        "message": "Which dates should I search?",
+        "requestedSchema": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date",
+              "title": "Start",
+              "description": "First day (YYYY-MM-DD)"
+            },
+            "end": {
+              "type": "string",
+              "format": "date",
+              "title": "End",
+              "description": "Last day (YYYY-MM-DD)"
+            }
+          },
+          "required": [
+            "start",
+            "end"
+          ]
+        }
+      }
+    }
+  },
+  "requestState": "v1.<sealed by the server, the client sends it back unchanged>"
+}
+
+2. The client asks the user, then calls the SAME tool again with the answers and the request state:
+{
+  "method": "tools/call",
+  "params": {
+    "name": "search_notes",
+    "arguments": {
+      "topic": "meetings"
+    },
+    "inputResponses": {
+      "__main__:ask_dates": {
+        "action": "accept",
+        "content": {
+          "start": "2026-11-10",
+          "end": "2026-11-30"
+        }
+      }
+    },
+    "requestState": "v1.<the same sealed value>"
+  }
+}
+
+3. The server now returns a normal result: Found 2 meetings notes, ...
+
+4. URL mode (for secrets): add_search_key returns a link instead of a form. No content ever comes back, only accept, decline or cancel:
+{
+  "resultType": "input_required",
+  "inputRequests": {
+    "key_page": {
+      "method": "elicitation/create",
+      "params": {
+        "mode": "url",
+        "message": "Add your search API key on our secure page.",
+        "url": "https://notes.example.com/keys"
+      }
+    }
+  }
+}
+
+Answers are always one of: accept (with content, for a form), decline, or cancel.

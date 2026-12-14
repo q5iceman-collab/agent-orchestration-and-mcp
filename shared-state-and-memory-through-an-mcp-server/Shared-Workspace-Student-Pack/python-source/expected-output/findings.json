@@ -1,0 +1,9 @@
+[
+  {
+    "topic": "MCP server tools",
+    "finding": "The MCP Python SDK gets a tool's name, description, and input schema from a function's name, docstring, and type hints, and then validates the arguments.",
+    "source_title": "MCP Python SDK: Tools",
+    "source_url": "https://py.sdk.modelcontextprotocol.io/servers/tools/",
+    "saved_at": "2026-12-06T13:11:16+00:00"
+  }
+]

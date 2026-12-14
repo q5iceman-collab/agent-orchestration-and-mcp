@@ -1,0 +1,9 @@
+# The packages the project uses (uv sync installs these from pyproject.toml and uv.lock).
+# Without uv: python -m pip install -r requirements.txt
+openai-agents[litellm]==0.26.2
+litellm==1.112.2
+mcp==2.3.0
+google-genai==3.6.1
+python-dotenv>=1.2.4
+httpx>=0.29.0
+pyjwt[crypto]>=2.14

@@ -1,0 +1,40 @@
+Put your server online - common errors
+
+"required variable NOTES_API_KEY is missing a value: run uv run make_key.py first"
+  There is no key in .env yet. Run: uv run make_key.py
+  (If you set NOTES_API_KEY to an empty value in this terminal, close it and open a new one.)
+
+"Cannot connect to the Docker daemon" / "docker: command not found"
+  Start Docker Desktop and wait until it says it is running.
+
+show_url.py says "No tunnel address yet"
+  Look at: docker compose -f online.yaml logs tunnel
+  "status 429 ... Tunnelstore request failed": Cloudflare is limiting new quick tunnels.
+  Wait a few minutes, then: docker compose -f online.yaml up -d --wait
+  Firewalls that block outbound port 7844 also stop the tunnel; try another network.
+
+401 Unauthorized
+  The key is missing or wrong. The header must be exactly:  Authorization: Bearer <your key>
+  VS Code: start it from a terminal where NOTES_API_KEY is set (see online-commands.txt).
+  After uv run make_key.py --new, restart the containers and update Claude and VS Code.
+
+421 Invalid Host header
+  The DNS-rebinding check is on. notes_online.py turns it off for the tunnel;
+  make sure the container runs notes_server.py --online.
+
+429 Too Many Requests
+  A quick tunnel allows 200 requests in flight at once. Wait and try again.
+
+The address stopped working
+  Quick tunnel addresses change every time the tunnel starts. Run uv run show_url.py
+  and update .mcp.json and your Claude connector (remove it and add it again).
+
+Claude can't connect, or won't let you add a second custom connector
+  The address must be public HTTPS (port 443), which a quick tunnel gives you.
+  The Free plan allows one custom connector.
+
+VS Code underlines ${NOTES_API_KEY}: "Variable 'NOTES_API_KEY' not found"
+  That is only an editor hint. In the portable .mcp.json format, ${NAME} reads the environment
+  variable when the server connects. If the Output panel says "Discovered 3 tools", the key worked.
+  If you get 401 instead, VS Code was started without NOTES_API_KEY: close it and start it with
+  the commands in online-commands.txt.

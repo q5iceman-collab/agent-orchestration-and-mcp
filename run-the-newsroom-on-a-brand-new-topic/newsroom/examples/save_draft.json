@@ -1,0 +1,7 @@
+{
+  "draft_id": "inspector-check",
+  "markdown": "# Inspector check\n\nMCP connects applications to external tools and data. [1]\n\n## Sources\n[1] https://en.wikipedia.org/wiki/Model_Context_Protocol\n",
+  "note_ids": [
+    "PASTE_RETURNED_NOTE_ID"
+  ]
+}

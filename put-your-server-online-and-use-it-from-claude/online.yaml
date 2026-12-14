@@ -1,0 +1,21 @@
+# The notes server in a container, online through a free Cloudflare quick tunnel.
+services:
+  notes:
+    build: .
+    environment:
+      NOTES_API_KEY: ${NOTES_API_KEY:?run uv run make_key.py first}
+    volumes:
+      - ./notes:/app/notes
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8000))"]
+      interval: 2s
+      retries: 30
+
+  tunnel:
+    image: cloudflare/cloudflared:2026.12.0
+    command: tunnel --no-autoupdate --url http://notes:8000
+    depends_on:
+      notes:
+        condition: service_healthy

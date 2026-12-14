@@ -1,0 +1,21 @@
+Routing: a classifier sends each request to the right specialist
+Run these in the agent-team project folder (Windows: PowerShell in VS Code; Mac: Terminal).
+
+1. Put your free Gemini key in .env (copy .env.example to .env first). Never share .env.
+2. Route the three sample requests (easy, hard, notes):
+   uv run router.py
+3. Route your own request:
+   uv run router.py "What is the capital of Japan?"
+   uv run router.py "Plan a week of healthy dinners, and explain why."
+   uv run router.py "What did I save about coffee?"
+4. Ask both models the same easy question and compare the token counts:
+   uv run router.py --compare "What is the capital of Canada?"
+5. Run the checks (the first five need no key; the live run needs the key):
+   uv run test_router.py
+
+The routes:
+  EASY  -> gemini-3.5-flash-lite with "Answer in one short sentence"
+  HARD  -> gemini-3.8-flash with "Think it through, then answer in five short lines"
+  NOTES -> your notes MCP server (notes_server.py), no answer model
+The cost shown is what the call would cost on the paid tier. On the free tier you pay $0.
+Your numbers will be a little different each run, because model answers change.

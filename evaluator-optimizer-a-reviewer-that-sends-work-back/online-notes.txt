@@ -1,0 +1,18 @@
+Put your server online - notes
+
+- A quick tunnel (cloudflared tunnel --url ...) needs no Cloudflare account. It is for testing:
+  no uptime guarantee, a new random trycloudflare.com address every time, 200 requests in flight,
+  and no server-sent events (so notes_online.py answers with plain JSON: json_response=True).
+- Anyone who learns the address can reach your server, so every request needs the API key.
+- Keys never go in a URL. URLs end up in logs, browser history and screenshots.
+  The MCP spec says access tokens must not be sent in the URL query string.
+- The key lives in .env (git ignores it) and reaches VS Code through an environment variable:
+  "Authorization": "Bearer ${NOTES_API_KEY}". Never write the key itself into .mcp.json.
+- VS Code (Copilot): MCP servers go in .mcp.json at the project root, under "mcpServers".
+  For every project, use your user file instead: ~/.copilot/mcp-config.json
+  (see copilot-mcp-config-example.json). The older .vscode/mcp.json "servers" format is deprecated.
+- The port is published only on this computer (127.0.0.1:8000); the tunnel reaches the
+  server inside Docker. The Host check is off because the tunnel name is random; the key guards
+  every request instead.
+- For a server that stays online, use a named Cloudflare tunnel or a hosting service, and a
+  real sign-in such as OAuth.

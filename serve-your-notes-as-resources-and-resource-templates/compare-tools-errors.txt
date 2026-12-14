@@ -1,0 +1,22 @@
+Common problems and how to fix them
+
+No API key was provided
+  There is no .env file, or the key line is empty. Copy .env.example to .env and put your key
+  after GEMINI_API_KEY=. Then open a new terminal and try again.
+
+429 RESOURCE_EXHAUSTED
+  The free tier allows a limited number of requests per minute. Wait about a minute and run it again.
+
+503 UNAVAILABLE
+  The model is busy for a moment. Wait a little and run it again.
+
+Usage: uv run compare_tools.py vague|clear|both "your request"
+  The first word after the file name is missing or misspelled. Use one of: vague, clear, both.
+  Put your request in double quotes.
+
+uv is not recognized
+  Close the terminal, open a new one and try again. If it still fails, install uv from docs.astral.sh/uv.
+
+The model picked a different tool, or no tool
+  Models can answer a little differently each time. Run it again. The clear tool is picked
+  much more often, and with both tools at once the model picks save_note.

@@ -1,0 +1,80 @@
+Protect Your Server with OAuth - every command from the lecture, and what you should see
+Run them in the project folder. Windows PowerShell first; on a Mac use Terminal, the commands are the same.
+Everything here is local and uses demo values only: the Keycloak user is student / demo-pass-123.
+
+0) Once: install Docker Desktop (free for personal use, education, non-commercial open source and small businesses).
+   Windows: download "Docker Desktop for Windows" from https://www.docker.com/products/docker-desktop/ ,
+            run the installer, keep "Use WSL 2 instead of Hyper-V" selected, restart if it asks,
+            open Docker Desktop from the Start menu and accept the terms. Wait until it says Engine running.
+   Mac:     download "Docker Desktop for Mac" (Apple silicon or Intel), open the .dmg, drag Docker to Applications,
+            open it and accept the terms.
+   Check it (new terminal window):
+     docker --version
+   You should see:  Docker version 2x.x.x, build ...   (any recent version is fine)
+
+1) Once: make your own .env file from the pattern, and change the admin password in it:
+   Windows:  Copy-Item .env.example .env        Mac:  cp .env.example .env
+   Then open .env and replace change-me in KC_ADMIN_PASSWORD with a password you choose. Never share .env.
+
+2) Install or update the packages (once):
+   uv sync
+
+3) Start Keycloak, the authorization server (the first time Docker downloads the image, a few minutes):
+   docker compose up -d --wait
+   You should see:
+     [+] Running 2/2
+      ✔ Network demo_default       Created
+      ✔ Container demo-keycloak-1  Healthy
+   (The names start with your folder's name, so yours may say agent-team_default and agent-team-keycloak-1.)
+   Optional: the admin console is at http://localhost:8080 (user admin, the password from your .env).
+
+4) Start the notes server with its lock on (window 1; leave it running):
+   uv run notes_server.py --auth
+   You should see:  INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+
+5) Knock without a token (window 2):
+   uv run knock.py
+   You should see:
+     401 Unauthorized
+     WWW-Authenticate: Bearer error="invalid_token",
+         error_description="Authentication required",
+         resource_metadata="http://127.0.0.1:8000/.well-known/oauth-protected-resource/mcp"
+
+     GET http://127.0.0.1:8000/.well-known/oauth-protected-resource/mcp
+     {
+       "resource": "http://127.0.0.1:8000/mcp",
+       "authorization_servers": [
+         "http://localhost:8080/realms/notes-demo"
+       ],
+       "scopes_supported": [
+         "mcp:tools"
+       ],
+       "bearer_methods_supported": [
+         "header"
+       ]
+     }
+   Same thing with curl instead of Python:
+     Windows:  curl.exe -i -X POST http://127.0.0.1:8000/mcp
+               curl.exe http://127.0.0.1:8000/.well-known/oauth-protected-resource/mcp
+     Mac:      curl -i -X POST http://127.0.0.1:8000/mcp
+               curl http://127.0.0.1:8000/.well-known/oauth-protected-resource/mcp
+
+6) Log in and call a tool (window 2):
+   uv run login_client.py
+   Your browser opens the Keycloak page "Sign in to your account".
+   Username: student   Password: demo-pass-123   then Sign In.
+   The tab says: Logged in. You can close this tab.  Go back to the terminal. You should see:
+     Opening the Keycloak login page in your browser...
+     Logged in as: student
+     Token:        eyJhbGciOi...(hidden)
+     Issued for:   http://127.0.0.1:8000/mcp   scope: mcp:tools profile offline_access   (the order can differ)
+     save_note:    Saved your note to notes/tea.md. (2 notes)
+   The script prints only the first 10 characters of the token. Never paste a full token anywhere.
+
+7) Check everything without typing (stop the server in window 1 first; Keycloak must be running):
+   uv run test_auth.py
+   You should see five PASS lines and: All 5 checks passed.
+
+8) Stop everything:
+   Ctrl+C in the server window, then:
+   docker compose down

@@ -1,0 +1,21 @@
+The supervisor pattern: one lead, many specialists
+Run these in the agent-team project folder (Windows: PowerShell in VS Code; Mac: Terminal).
+supervisor.py uses your notes MCP server (notes_server.py) and a few helpers from lead.py.
+
+1. Put your free Gemini key in .env (copy .env.example to .env first). Never share .env.
+2. A supervisor with two specialists, a researcher and a writer:
+   uv run supervisor.py
+3. Wait one minute (the free tier allows 15 requests a minute for Flash-Lite).
+4. The same supervisor, with a research sub-team in place of the researcher:
+   uv run supervisor.py --team
+5. Run the checks (the first five need no key; the live run needs the key):
+   uv run test_supervisor.py
+
+What to expect:
+  "Step 1: supervisor picks researcher - <reason>", the tools the researcher uses and its findings,
+  "Step 2: supervisor picks writer - <reason>" and the draft, then "Step 3: supervisor picks done",
+  and the briefing. With --team, the research lead prints its own steps
+  ("Research lead, step 1: meetings searcher ...") before the research team reports back.
+  The picks and reasons change from run to run. If the findings miss part of the task,
+  the supervisor can send the researcher again; it stops at MAX_STEPS (6) at the latest.
+Try your own: change TASK or MAX_STEPS at the top of supervisor.py.

@@ -1,0 +1,4 @@
+- 2026-11-03 Kickoff with the design team.
+- 2026-11-12 Picked Python for the first server.
+- 2026-11-24 Demo of the agent loop with two servers.
+- 2026-12-01 Planned the next sprint.

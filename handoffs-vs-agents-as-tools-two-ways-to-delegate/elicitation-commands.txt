@@ -1,0 +1,31 @@
+Elicitation: Let a Server Ask the User Mid-Task - every command from the lecture
+(Windows PowerShell, in the project folder. On a Mac, the same lines work in Terminal.)
+
+1. Install the packages (once):
+   uv sync
+
+2. Run the client. It starts the Research Notes server for you:
+   uv run ask_client.py
+
+3. Answer the questions it asks:
+   start, First day (YYYY-MM-DD): 2026-11-10
+   end, Last day (YYYY-MM-DD): 2026-11-30
+   Send them? (y = accept, n = decline, c = cancel) y
+   Open it in your browser? (y/n) y
+
+4. Expected result:
+   Found 2 meetings notes, 2026-11-10 to 2026-11-30:
+   - 2026-11-12 Picked Python for the first server.
+   - 2026-11-24 Demo of the agent loop with two servers.
+   ...
+   Finish adding your key in the browser.
+
+5. Try the other answers: type n (decline) or c (cancel) at "Send them?".
+   You should see: No dates (decline), so no search was run.
+
+6. Check everything without typing (accept, decline, cancel, a bad date, URL mode):
+   uv run test_elicitation.py
+   Expected: PASS: all 10 elicitation checks (accept, decline, cancel, bad date, URL mode)
+
+7. Try it in the Inspector (optional):
+   npx -y @modelcontextprotocol/inspector@2.17.0 uv run notes_server.py

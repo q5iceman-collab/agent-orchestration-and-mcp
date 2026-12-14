@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADK MCP Live Run</title>
+<style>
+:root{--paper:#f4efe3;--ink:#201d1a;--red:#bd4c39;--card:#fffdfa;--muted:#756f67}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.35 Segoe UI,Arial,sans-serif}
+main{max-width:1180px;margin:auto;padding:24px 4vw}header{border-bottom:2px solid #d9d0c0;padding-bottom:22px;margin-bottom:20px}.setup{background:var(--card);border:1px solid #ded7ca;border-radius:14px;padding:16px 22px;margin-bottom:18px}.setup summary{font-weight:700;cursor:pointer;color:var(--red)}.setup pre{margin-top:12px}
+.kicker{color:var(--red);font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:14px}
+h1{font-size:clamp(30px,3.6vw,44px);line-height:1.05;margin:10px 0}.meta{color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}section{background:var(--card);border:1px solid #ded7ca;border-radius:14px;padding:14px;box-shadow:0 8px 22px #3d291012}
+h2{margin:0 0 12px;font-size:20px}.step{color:var(--red);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f1eb;padding:12px;border-radius:9px;font:13px/1.4 Consolas,monospace;margin:0}
+.answer{font-size:20px}.timeline{margin-top:12px}li{margin:5px 0;color:var(--muted)}footer{margin-top:12px;color:var(--muted);font-size:13px}
+@media(max-width:750px){.grid{grid-template-columns:1fr}main{padding:18px 18px}}
+</style><main><header><div class="kicker">Google ADK · Local MCP trace</div><h1>One request, one filtered tool</h1><div class="meta">Agent: course_notes_researcher · Model: gemini-3.5-flash-lite · Live run 2026-12-07 04:14:36 UTC</div></header>
+<div class="grid"><section><div class="step">01 · Student request</div><h2>Ask the researcher</h2><pre>Search the November 2026 MCP notes. Reply with exactly these two factual sentences, using only returned notes: On November 2, the team reviewed a shared MCP tool inventory, and on November 12, the team added MCP permission checks before tool execution. On November 23, the team added MCP run monitoring and checkpoint recovery.</pre></section>
+<section><div class="step">02 · MCP call</div><h2>Tool and arguments</h2><pre>{
+  &quot;name&quot;: &quot;search_notes&quot;,
+  &quot;arguments&quot;: {
+    &quot;end&quot;: &quot;2026-11-30&quot;,
+    &quot;topic&quot;: &quot;MCP&quot;,
+    &quot;start&quot;: &quot;2026-11-01&quot;
+  }
+}</pre></section>
+<section><div class="step">03 · Tool response</div><h2>Dated notes returned</h2><pre>2026-11-02 - The team reviewed a shared MCP tool inventory.
+2026-11-12 - The team added MCP permission checks before tool execution.
+2026-11-23 - The team added MCP run monitoring and checkpoint recovery.</pre></section>
+<section><div class="step">04 · Agent answer</div><h2>Briefing from the notes</h2><div class="answer">On November 2, the team reviewed a shared MCP tool inventory, and on November 12, the team added MCP permission checks before tool execution. On November 23, the team added MCP run monitoring and checkpoint recovery.</div></section></div>
+<section class="timeline"><div class="step">Inspect</div><h2>ADK event sequence</h2><ol><li><b>course_notes_researcher</b> · 0df3a600-e30</li><li><b>course_notes_researcher</b> · 1f271b4b-57b</li><li><b>course_notes_researcher</b> · f57804e1-619</li></ol></section>
+<footer>The trace is generated from the live Google ADK Runner events. The Notes MCP server uses fictional teaching records and exposes a read-only search tool.</footer></main></html>

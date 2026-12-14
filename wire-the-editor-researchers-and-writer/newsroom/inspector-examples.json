@@ -1,0 +1,40 @@
+{
+  "wikipedia": {
+    "query": "Model Context Protocol",
+    "limit": 2
+  },
+  "arxiv": {
+    "query": "ti:\"Retrieval-Augmented Generation\"",
+    "limit": 1
+  },
+  "fetch": {
+    "url": "https://en.wikipedia.org/wiki/Model_Context_Protocol",
+    "max_length": 2000
+  },
+  "save_note": {
+    "topic": "MCP newsroom",
+    "content": "MCP connects applications to external tools and data.",
+    "source_url": "https://en.wikipedia.org/wiki/Model_Context_Protocol"
+  },
+  "list_notes": {
+    "topic": "MCP newsroom"
+  },
+  "save_draft": {
+    "draft_id": "inspector-check",
+    "markdown": "# Inspector check\n\nMCP connects applications to external tools and data. [1]\n\n## Sources\n[1] https://en.wikipedia.org/wiki/Model_Context_Protocol\n",
+    "note_ids": [
+      "PASTE_RETURNED_NOTE_ID"
+    ]
+  },
+  "read_draft": {
+    "draft_id": "inspector-check"
+  },
+  "invalid_publish": {
+    "draft_id": "inspector-check",
+    "output_name": "../escape"
+  },
+  "publish": {
+    "draft_id": "inspector-check",
+    "output_name": "inspector-check"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "recorded_at": "2026-12-08T14:43:33",
+  "model": "gemini-3.5-flash-lite",
+  "source": "two supplied course fixtures",
+  "rows": [
+    {
+      "version": "Baseline",
+      "model": "gemini-3.5-flash-lite",
+      "model_step_limit": 2,
+      "output_token_limit_per_call": 256,
+      "input_token_limit_per_call": 1024,
+      "model_calls": 2,
+      "attempts": 2,
+      "tool_list_requests": 2,
+      "local_cache_hits": 0,
+      "tool_calls": 2,
+      "parallel_tools": false,
+      "seconds": 2.923,
+      "input_tokens": 130,
+      "output_tokens": 50,
+      "total_tokens": 180,
+      "answer": "An MCP server exposes tools to a client [1]. The MCP client calls these tools provided by the server [2].",
+      "quality": {
+        "checks": {
+          "server": true,
+          "client": true,
+          "tools": true,
+          "source_1": true,
+          "source_2": true
+        },
+        "passed": true,
+        "warning": "Presence checks only; inspect the answer for correctness."
+      },
+      "calls": [
+        {
+          "input_tokens": 64,
+          "output_tokens": 26,
+          "total_tokens": 90,
+          "seconds": 1.444
+        },
+        {
+          "input_tokens": 66,
+          "output_tokens": 24,
+          "total_tokens": 90,
+          "seconds": 1.134
+        }
+      ]
+    },
+    {
+      "version": "Optimized",
+      "model": "gemini-3.5-flash-lite",
+      "model_step_limit": 1,
+      "output_token_limit_per_call": 128,
+      "input_token_limit_per_call": 1024,
+      "model_calls": 1,
+      "attempts": 1,
+      "tool_list_requests": 1,
+      "local_cache_hits": 1,
+      "tool_calls": 2,
+      "parallel_tools": true,
+      "seconds": 1.584,
+      "input_tokens": 75,
+      "output_tokens": 25,
+      "total_tokens": 100,
+      "answer": "An MCP server exposes tools to a client [1]. The MCP client then calls the tools exposed by the server [2].",
+      "quality": {
+        "checks": {
+          "server": true,
+          "client": true,
+          "tools": true,
+          "source_1": true,
+          "source_2": true
+        },
+        "passed": true,
+        "warning": "Presence checks only; inspect the answer for correctness."
+      },
+      "calls": [
+        {
+          "input_tokens": 75,
+          "output_tokens": 25,
+          "total_tokens": 100,
+          "seconds": 1.501
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "One paired live run; latency varies.",
+    "No dollar-cost claim: counts are measured usage, not an invoice.",
+    "Tool-list cache is local application reuse, not Gemini context caching.",
+    "Usage totals are returned metadata; failed-request token usage may be unavailable.",
+    "Case checks are necessary examples, not proof of factual correctness."
+  ]
+}

@@ -1,0 +1,26 @@
+Common problems with recovery.py
+
+429 RESOURCE_EXHAUSTED "Generate content requests per minute limit exceeded on Free Tier"
+  The free tier allows 15 requests a minute for gemini-3.5-flash-lite. One run makes about 7 calls.
+  The SDK retries model calls up to 3 attempts; if it still fails, wait a minute and run again.
+
+503 UNAVAILABLE
+  The model is busy for a moment. The SDK retries it; if it still fails, wait a minute.
+
+A healthy worker shows "timed out after 8 s"
+  Your connection or the model was slow. Raise TIMEOUT a little (for example to 15) and run again.
+
+"loop detected: repeated read_notes with the same arguments"
+  The worker asked for the same tool call twice, so it was stopped. Run again, or make its job clearer.
+
+"hit the step limit (4)"
+  The worker kept calling tools without answering. Make its job clearer, or raise MAX_STEPS a little.
+
+"No module named google", "dotenv" or "mcp"
+  Run the command with uv run inside the project folder, so uv uses the project's packages.
+
+ModuleNotFoundError: No module named 'lead'
+  recovery.py imports helpers from lead.py. Keep both files in the same project folder.
+
+Missing key / "API key not valid" / 400 or 403
+  Your .env has no GEMINI_API_KEY, or the key is wrong. Copy .env.example to .env and paste your key.

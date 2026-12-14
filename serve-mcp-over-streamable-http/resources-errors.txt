@@ -1,0 +1,34 @@
+Resources and resource templates: what goes wrong, and how to fix it
+
+1. There is no Resources tab, or list_notes is missing
+   The @server.resource("notes://list", ...) line is missing, or it is not
+   directly above the def line. Stop the Inspector (Ctrl+C) and start it again
+   after any change.
+
+2. read_notes shows up under URIs, not under Templates
+   Its address has no blank. The template address must contain {topic},
+   for example notes://{topic}.
+
+3. The Inspector says "No servers configured" or "Connection closed"
+   Start the Inspector from the folder that holds notes_server.py, with:
+   npx -y @modelcontextprotocol/inspector@2.17.0 uv run notes_server.py
+   If the page was open before the Inspector started, reload it (F5).
+
+4. Reading notes://coffee says "No notes saved for the topic coffee."
+   There is no notes/coffee.md yet. The sample notes folder in the resources
+   has coffee.md and tea.md. Or save a note first with the save_note tool.
+
+5. The list shows "No notes saved yet."
+   The notes folder is empty or missing. It sits next to notes_server.py.
+
+6. The topic names come back on one line instead of separate lines
+   The code joins them with "\n".join(...). A comma or space in the join
+   puts them on one line.
+
+7. "ModuleNotFoundError: No module named 'mcp.server.mcpserver'"
+   You have the old SDK (version 1), or none. Run: uv sync
+   (pyproject.toml asks for mcp>=2.3.0).
+
+8. npm warns "EBADENGINE" about the Node.js version
+   The Inspector asks for Node.js 24.22.1 or newer. A slightly older 24.x
+   still worked for us. If anything fails, install the current LTS from nodejs.org.

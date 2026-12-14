@@ -1,0 +1,12 @@
+Prompt chaining: outline -> check (code gate) -> draft each part
+Run these in the agent-team project folder (Windows: PowerShell in VS Code; Mac: Terminal).
+
+1. Put your free Gemini key in .env (copy .env.example to .env first). Never share .env.
+2. Run the chain (all 3 steps pass):
+   uv run chain.py "How to start a small herb garden"
+3. Break it on purpose (the outline step asks for 6 parts, so the check fails at step 2):
+   uv run chain.py "How to start a small herb garden" --parts 6
+4. Run the checks (the gate checks work without a key; the live runs need the key):
+   uv run test_chain.py
+
+Try your own topic: uv run chain.py "How to plan a weekend trip"

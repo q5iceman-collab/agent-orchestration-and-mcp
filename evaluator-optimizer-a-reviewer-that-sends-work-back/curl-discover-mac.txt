@@ -1,0 +1,1 @@
+curl -s -w "\n" http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" -H "Mcp-Protocol-Version: 2026-07-28" -H "Mcp-Method: server/discover" -d @discover-request.json

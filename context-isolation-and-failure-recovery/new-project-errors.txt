@@ -1,0 +1,33 @@
+Sampling, Roots and Long Jobs in New Projects - common problems and fixes
+
+1. "Summary from Gemini: Error executing tool summarize_topic"
+   and in the server's output: ValueError: No API key was provided.
+   Cause: there is no .env file, or it has no GEMINI_API_KEY line.
+   Fix: copy .env.example to .env, put your key in it, save, and run again.
+
+2. Same "Error executing tool summarize_topic", and the server's output shows:
+   google.genai.errors.ClientError: 400 INVALID_ARGUMENT ... API key not valid.
+   Cause: the key in .env is wrong or has extra spaces or quotes.
+   Fix: copy the key again from https://aistudio.google.com/apikey and paste it with nothing around it.
+
+3. 429 RESOURCE_EXHAUSTED from Gemini.
+   Cause: the free tier allows a limited number of requests per minute and per day.
+   Fix: wait a minute and run again. The folder tool still works without the model.
+
+4. "sort-me is not a folder."
+   Cause: the folder path is relative to where you run the command, and you are in another folder.
+   Fix: cd into the project folder first, or pass a full path such as C:\Users\you\agent-team\sort-me.
+
+5. "No notes saved for meetings."
+   Cause: notes\meetings.md is missing.
+   Fix: copy the notes folder from the starter zip into your project.
+
+6. You see "MCPDeprecationWarning" or "Cannot send 'sampling/createMessage': this transport context has no back-channel".
+   Cause: old code still calls ctx.session.create_message() or ctx.session.list_roots(). Sampling and roots are
+   deprecated in the 2026-07-28 spec, and a 2026-07-28 connection has no channel for the server to send them.
+   Fix: call the model API inside the tool (like summarize_topic), and take folders as a tool parameter (like list_folder).
+
+7. You look for Tasks in the Python SDK and can't find it.
+   Cause: Tasks is now an official extension (io.modelcontextprotocol/tasks). The Python SDK mcp 2.3.0 does not implement it yet,
+   and the old experimental Tasks API was removed in v2.
+   Fix: keep tools quick for now. Use Tasks for work that takes minutes once your SDK supports it.

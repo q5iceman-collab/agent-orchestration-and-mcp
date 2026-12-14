@@ -1,0 +1,27 @@
+Common problems with supervisor.py
+
+429 RESOURCE_EXHAUSTED "Generate content requests per minute limit exceeded on Free Tier"
+  The free tier allows 15 requests a minute for gemini-3.5-flash-lite. One run makes about 8 to 12 calls.
+  Wait a minute, then run again. Don't run both commands back to back.
+
+It stops at the step limit (6)
+  The supervisor never picked done. Make TASK clearer, or raise MAX_STEPS a little.
+  Every step costs at least two calls: one for the decision and one or more for the specialist.
+
+The briefing has a fact that is not in your notes
+  Read the researcher's findings above it. If they are thin, run again, or make TASK more specific.
+
+pydantic ValidationError on reply.parsed
+  The supervisor's reply did not match the Decision schema. Run it again.
+
+"No module named google", "dotenv", "mcp" or "pydantic"
+  Run the command with uv run inside the project folder, so uv uses the project's packages.
+
+ModuleNotFoundError: No module named 'lead'
+  supervisor.py imports helpers from lead.py. Keep both files in the same project folder.
+
+The notes server does not start (FileNotFoundError: uv)
+  supervisor.py starts notes_server.py with uv. Run it from the project folder.
+
+Missing key / "API key not valid" / 400 or 403
+  Your .env has no GEMINI_API_KEY, or the key is wrong. Copy .env.example to .env and paste your key.

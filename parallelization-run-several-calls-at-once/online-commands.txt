@@ -1,0 +1,46 @@
+Put your server online - commands (run them in this project folder)
+
+Docker Desktop must be running. cloudflared runs inside Docker, so there is nothing else to install.
+
+1. Make an API key (saved in .env, never printed):
+   uv run make_key.py
+   You see: Saved a new NOTES_API_KEY in .env (hidden).
+   (uv run make_key.py --new makes a new one; restart the containers after that)
+
+2. Build and start the server and the tunnel:
+   docker compose -f online.yaml up -d --build --wait
+
+3. Find the public address:
+   uv run show_url.py
+   You see: Your server is online at:
+              https://<random-words>.trycloudflare.com/mcp
+
+4. Check it (put your own address in):
+   uv run test_online.py https://YOUR-TUNNEL.trycloudflare.com/mcp
+   uv run online_client.py https://YOUR-TUNNEL.trycloudflare.com/mcp
+   You see: Without the key: 401 Unauthorized
+            With the key:    connected (key hidden)
+            Tools:           save_note, search_notes, add_search_key
+            save_note:       Saved your note to notes/tea.md. (2 notes)
+
+5. VS Code: start it with the key in its environment, from this folder.
+   Windows (PowerShell):
+     $env:NOTES_API_KEY = uv run make_key.py --print
+     code .
+   Mac / Linux:
+     export NOTES_API_KEY=$(uv run make_key.py --print)
+     code .
+   Then put your address in .mcp.json and run "MCP: List Servers" > researchNotes > Start Server.
+
+6. Claude (claude.ai or the Claude app):
+   Customize > Connectors > + Add > Add custom connector
+   URL: https://YOUR-TUNNEL.trycloudflare.com/mcp   (just the address, no key)
+   Sign-in method: API key. Paste the key from:  uv run make_key.py --print
+   Send as: Authorization: Bearer. Then Add.
+   In a chat: + > Connectors > turn on your connector.
+
+7. Stop it (the address stops working):
+   docker compose -f online.yaml down
+
+See the logs:  docker compose -f online.yaml logs notes
+               docker compose -f online.yaml logs tunnel

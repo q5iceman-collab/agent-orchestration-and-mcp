@@ -1,0 +1,29 @@
+Sampling, Roots and Long Jobs in New Projects - the facts behind the lecture
+Checked against the MCP specification 2026-07-28 and the Python SDK mcp 2.3.0 docs.
+
+Deprecated in 2026-07-28 (SEP-2577). They still work, but new projects should not use them.
+Earliest removal: the first spec revision released on or after 2027-07-28.
+
+  Old (deprecated)                           New (use this)
+  Sampling: the server asks the host's      Call the model provider's API directly inside the tool
+  model to write text                        (here: Gemini gemini-3.5-flash-lite, free tier)
+    SDK: Sample(...), sampling_callback=       google-genai: gemini.aio.models.generate_content(...)
+  Roots: folders the host shares             Pass the folder as a tool parameter (or a resource URI,
+  with the server                            or server configuration)
+    SDK: ListRoots(), list_roots_callback=     def list_folder(folder: str)
+
+Long jobs: the Tasks extension (io.modelcontextprotocol/tasks)
+  - Moved out of the core spec into an official extension in 2026-07-28 (SEP-2663).
+  - The server returns a task handle right away instead of the final result:
+      {"resultType": "task", "taskId": "...", "status": "working", "ttlMs": ..., "pollIntervalMs": ...}
+  - The client polls with tasks/get until the status is completed, failed or cancelled.
+    If the status is input_required, the client answers with tasks/update. tasks/cancel asks to stop.
+  - Use it for work that outlasts one request: jobs that take minutes, approvals, batch work, flaky connections.
+  - Both sides must opt in. The Python SDK mcp 2.3.0 does not implement the extension yet.
+
+Sources:
+  https://modelcontextprotocol.io/specification/2026-07-28/changelog
+  https://modelcontextprotocol.io/specification/2026-07-28/deprecated
+  https://modelcontextprotocol.io/extensions/tasks/overview
+  https://py.sdk.modelcontextprotocol.io/handlers/sampling-and-roots/
+  https://py.sdk.modelcontextprotocol.io/whats-new/

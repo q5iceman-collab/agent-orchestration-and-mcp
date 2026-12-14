@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "researchNotes": {
+      "type": "http",
+      "url": "https://YOUR-TUNNEL.trycloudflare.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${NOTES_API_KEY}"
+      },
+      "tools": ["*"]
+    }
+  }
+}

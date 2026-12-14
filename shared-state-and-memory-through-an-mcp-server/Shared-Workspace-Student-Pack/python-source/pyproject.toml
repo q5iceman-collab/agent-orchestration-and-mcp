@@ -1,0 +1,13 @@
+[project]
+name = "shared-workspace-demo"
+version = "1.0.0"
+description = "Two role-scoped MCP clients sharing a local workspace"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "google-genai==3.6.1",
+    "mcp[cli]==2.3.0",
+    "python-dotenv==1.2.4",
+]
+
+[tool.uv]
+package = false

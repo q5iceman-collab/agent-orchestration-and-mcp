@@ -1,0 +1,25 @@
+One agent or a team: compare tokens, time and answer quality
+Run these in the agent-team project folder (Windows: PowerShell in VS Code; Mac: Terminal).
+compare.py uses lead.py (the lead agent and workers) and your notes MCP server (notes_server.py).
+
+1. Put your free Gemini key in .env (copy .env.example to .env first). Never share .env.
+2. Run the sample question both ways, one agent first, then the lead agent with workers:
+   uv run compare.py
+3. Wait one minute (the free tier allows 15 requests a minute for Flash-Lite).
+4. Try your own question:
+   uv run compare.py "What do my notes say about tea?"
+5. Run the checks (the first five need no key; the live run needs the key):
+   uv run test_compare.py
+
+What to expect:
+  The tools each agent uses, both answers, then a table:
+                     One agent   Lead + workers
+    Model calls              2                6
+    Tokens                 752            1,368
+    Time (seconds)         2.2              4.2
+    Facts (of 5)             5                4
+  and "The team used N times the tokens of one agent."
+  Your numbers will differ from run to run. Tokens come from usage_metadata.total_token_count
+  on every reply. Facts (of 5) counts how many of the five FACTS words appear in the answer.
+Then use team-checklist.txt to decide: one agent or a team.
+Try your own: change QUESTION (in lead.py) or the FACTS list at the top of compare.py.

@@ -1,0 +1,46 @@
+Prompts: every command from the lecture
+Run these from this folder (the one with notes_server.py and pyproject.toml).
+They are the same on Windows (PowerShell) and Mac (Terminal).
+No API key is needed for this lecture.
+
+1. Get the project ready
+   uv sync
+
+2. Open the notes server in the Inspector (web page)
+   npx -y @modelcontextprotocol/inspector@2.17.0 uv run notes_server.py
+   Then open the link it prints, flip the switch to connect, and open the
+   Prompts tab.
+   - Click summarize-notes, type coffee in topic and short in length,
+     and click Get Prompt.
+     Expected: Summarize my saved notes about coffee in a short summary.
+               Use only what is in the notes, and keep the key points.
+
+               Notes:
+               - Cold brew steeps for about twelve hours.
+               - Espresso uses high pressure.
+   - Click the X next to Messages to go back. Change length to long,
+     and click Get Prompt again.
+     Expected: the same request, but it says "in a long summary".
+   - Click draft-outline, type tea and short, and click Get Prompt.
+     Expected: Draft a short outline for an article about tea.
+               Use only my saved notes below, and give each section a clear heading.
+
+               Notes:
+               - Green tea is best brewed at about 80 degrees.
+
+3. The same checks without a browser (command-line mode)
+   List the prompts:
+   npx -y @modelcontextprotocol/inspector@2.17.0 --cli uv run notes_server.py --method prompts/list
+
+   Get summarize-notes for coffee, short:
+   npx -y @modelcontextprotocol/inspector@2.17.0 --cli uv run notes_server.py --method prompts/get --prompt-name summarize-notes --prompt-args topic=coffee length=short
+
+   Get summarize-notes for coffee, long:
+   npx -y @modelcontextprotocol/inspector@2.17.0 --cli uv run notes_server.py --method prompts/get --prompt-name summarize-notes --prompt-args topic=coffee length=long
+
+   Get draft-outline for tea, short:
+   npx -y @modelcontextprotocol/inspector@2.17.0 --cli uv run notes_server.py --method prompts/get --prompt-name draft-outline --prompt-args topic=tea length=short
+
+4. Check the prompts with the test script
+   uv run test_prompts.py
+   Expected: PASS: all prompts work

@@ -1,0 +1,37 @@
+Research Notes server: what goes wrong, and how to fix it
+
+1. "ModuleNotFoundError: No module named 'mcp.server.mcpserver'"
+   You have the old SDK (version 1), or none. Run: uv sync
+   (pyproject.toml asks for mcp>=2.3.0). In version 1 the class was FastMCP,
+   imported from mcp.server.fastmcp. Older guides still show that.
+
+2. The Inspector says "Connection closed" or never connects
+   - The run line is missing. The file must end with:
+         if __name__ == "__main__":
+             server.run()
+   - You started the Inspector from a different folder. Run it in the folder
+     that holds notes_server.py.
+   - Try the server alone: uv run notes_server.py
+     It should sit and wait with no output. Press Ctrl+C to stop it.
+     If it prints an error instead, fix that first.
+
+3. The first Connect says "Failed (OAuth only for HTTP)"
+   Reload the Inspector page (F5) and click Connect again.
+
+4. The tool has no description
+   The docstring is missing. Put a line in triple quotes right under the def line.
+
+5. Every input shows as text, even a number
+   A type hint is missing. Write count: int, not just count.
+
+6. The tool is not in the list at all
+   The @server.tool() line is missing, or it is not directly above the def line.
+   After any change, stop the Inspector (Ctrl+C) and start it again.
+
+7. "Saved your note" appears, but you cannot find the file
+   It is in a notes folder next to notes_server.py, named after the topic,
+   for example notes/coffee.md. Each save adds one line.
+
+8. npm warns "EBADENGINE" about the Node.js version
+   The Inspector asks for Node.js 24.22.1 or newer. A slightly older 24.x
+   still worked for us. If anything fails, install the current LTS from nodejs.org.

@@ -1,0 +1,16 @@
+Parallelization: run several calls at the same time with asyncio
+Run these in the agent-team project folder (Windows: PowerShell in VS Code; Mac: Terminal).
+
+1. Put your free Gemini key in .env (copy .env.example to .env first). Never share .env.
+2. Sectioning: three research calls, one by one, then all at once, with a timer:
+   uv run parallel.py
+3. Wait one minute (the free tier allows 15 requests a minute for Flash-Lite).
+4. Voting: five runs answer the same question at once, and the majority wins:
+   uv run parallel.py --vote
+5. Run the checks (the first four need no key; the live runs need the key and take about a minute):
+   uv run test_parallel.py
+
+What to expect:
+  One by one is about all three call times added together. All at once is about as long as the slowest call.
+  In the video: one by one 2.4 s, all at once 1.0 s. Your times will be different each run.
+Try your own: change TOPIC and ANGLES at the top of parallel.py, or the message in QUESTION.

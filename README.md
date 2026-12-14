@@ -1,6 +1,6 @@
 # Agent Orchestration and MCP
 
-This is the companion code and step-by-step guides for the Udemy course **MCP Agent Orchestration: Build Your AI Agent Dream Team**.
+This is the companion code and step-by-step guides for the Udemy course **Demystify AI Agent Orchestration & MCP (Built in Python)**.
 
 If you are taking the course, this is the folder of files that sits next to the videos. The videos stay on Udemy. Everything you need to follow along, run the demos, and recreate what you see on screen lives here.
 
@@ -45,6 +45,46 @@ When a lecture uses a Gemini key, copy `.env.example` to a new file named `.env`
 11. [The Same Server in VS Code with Copilot Free](the-same-server-in-vs-code-with-copilot-free/) — use the same filesystem server in VS Code with Copilot Free, and compare the two config formats.
 12. [See Inside Any Server with the MCP Inspector](see-inside-any-server-with-the-mcp-inspector/) — try a server's tools by hand in the MCP Inspector, and read the messages it logs.
 13. [Build a Working MCP Server in One Python File](build-a-working-mcp-server-in-one-python-file/) — build your own MCP server in one Python file, with one tool that saves a research note, and test it in the Inspector.
+14. [Write Tool Descriptions a Model Gets Right First Time](write-tool-descriptions-a-model-gets-right-first-time/) — the Resource Guide and the files for this lecture.
+15. [Serve Your Notes as Resources and Resource Templates](serve-your-notes-as-resources-and-resource-templates/) — the Resource Guide and the files for this lecture.
+16. [Package Expert Instructions as Reusable Prompts](package-expert-instructions-as-reusable-prompts/) — the Resource Guide and the files for this lecture.
+17. [Structured Results, Clean Errors and Your Server in Claude](structured-results-clean-errors-and-your-server-in-claude/) — the Resource Guide and the files for this lecture.
+18. [Talk to Any Server with the Python Client](talk-to-any-server-with-the-python-client/) — the Resource Guide and the files for this lecture.
+19. [Connect Many Servers to One Agent Loop](connect-many-servers-to-one-agent-loop/) — the Resource Guide and the files for this lecture.
+20. [Elicitation: Let a Server Ask the User Mid-Task](elicitation-let-a-server-ask-the-user-mid-task/) — the Resource Guide and the files for this lecture.
+21. [Sampling, Roots and Long Jobs in New Projects](sampling-roots-and-long-jobs-in-new-projects/) — the Resource Guide and the files for this lecture.
+22. [Serve MCP over Streamable HTTP](serve-mcp-over-streamable-http/) — the Resource Guide and the files for this lecture.
+23. [Protect Your Server with OAuth](protect-your-server-with-oauth/) — the Resource Guide and the files for this lecture.
+24. [Put Your Server Online and Use It from Claude](put-your-server-online-and-use-it-from-claude/) — the Resource Guide and the files for this lecture.
+25. [Get Listed in the Official MCP Registry](get-listed-in-the-official-mcp-registry/) — the Resource Guide and the files for this lecture.
+26. [Prompt Chaining: Split a Big Job into Checked Steps](prompt-chaining-split-a-big-job-into-checked-steps/) — the Resource Guide and the files for this lecture.
+27. [Routing: Send Each Request to the Right Specialist](routing-send-each-request-to-the-right-specialist/) — the Resource Guide and the files for this lecture.
+28. [Parallelization: Run Several Calls at Once](parallelization-run-several-calls-at-once/) — the Resource Guide and the files for this lecture.
+29. [Orchestrator-Workers: A Lead That Plans at Run Time](orchestrator-workers-a-lead-that-plans-at-run-time/) — the Resource Guide and the files for this lecture.
+30. [Evaluator-Optimizer: A Reviewer That Sends Work Back](evaluator-optimizer-a-reviewer-that-sends-work-back/) — the Resource Guide and the files for this lecture.
+31. [When One Agent Is Not Enough, and When It Is](when-one-agent-is-not-enough-and-when-it-is/) — the Resource Guide and the files for this lecture.
+32. [The Supervisor Pattern: One Lead, Many Specialists](the-supervisor-pattern-one-lead-many-specialists/) — the Resource Guide and the files for this lecture.
+33. [Handoffs vs Agents as Tools: Two Ways to Delegate](handoffs-vs-agents-as-tools-two-ways-to-delegate/) — the Resource Guide and the files for this lecture.
+34. [Shared State and Memory Through an MCP Server](shared-state-and-memory-through-an-mcp-server/) — the Shared Workspace student pack: guide, Python source and expected output. The Windows .exe from the Udemy download is not in this repo; run the Python source instead.
+35. [Context Isolation and Failure Recovery](context-isolation-and-failure-recovery/) — the Resource Guide and the files for this lecture.
+36. [OpenAI Agents SDK: Agents, Handoffs and MCP Servers](openai-agents-sdk-agents-handoffs-and-mcp-servers/) — the Resource Guide and the files for this lecture.
+37. [Team as a Graph with Checkpoints](team-as-a-graph-with-checkpoints/) — the Resource Guide and the files for this lecture.
+38. [CrewAI: Roles, Tasks and a Manager Agent](crewai-roles-tasks-and-a-manager-agent/) — the Resource Guide and the files for this lecture.
+39. [Google ADK Framework Decision Guide](google-adk-framework-decision-guide/) — the Resource Guide and the files for this lecture.
+40. [Agent Cards, Tasks, Artifacts](agent-cards-tasks-artifacts/) — the Resource Guide and the files for this lecture.
+41. [Remote Fact Checker](remote-fact-checker/) — the Resource Guide and the files for this lecture.
+42. [MCP Depth, A2A Reach](mcp-depth-a2a-reach/) — the Resource Guide and the files for this lecture.
+43. [Prompt Injection and Tool Poisoning](prompt-injection-tool-poisoning/) — the Resource Guide and the files for this lecture.
+44. [Defend Your Team](defend-your-team/) — the Resource Guide and the files for this lecture.
+45. [Trace Every Step](trace-every-step/) — the Resource Guide and the files for this lecture.
+46. [Evals Prove Improvement](evals-prove-improvement/) — the Resource Guide and the files for this lecture.
+47. [Cut Cost and Latency](cut-cost-and-latency/) — the Resource Guide and the files for this lecture.
+48. [Plan the Research Newsroom](plan-the-research-newsroom/) — the Resource Guide and the files for this lecture.
+49. [Assemble the Newsroom Servers](assemble-the-newsroom-servers/) — the Resource Guide and the files for this lecture.
+50. [Wire the Editor, Researchers and Writer](wire-the-editor-researchers-and-writer/) — the Resource Guide and the files for this lecture.
+51. [Add the Fact-Checker Loop, Tracing and Evals](add-the-fact-checker-loop-tracing-and-evals/) — the Resource Guide and the files for this lecture.
+52. [Run the Newsroom on a Brand-New Topic](run-the-newsroom-on-a-brand-new-topic/) — the Resource Guide and the files for this lecture.
+53. [Congratulations and Thank You](congratulations-and-thank-you/) — a closing thank-you. The folder holds the lecture guide.
 
 ## Keep your API key private
 
@@ -52,6 +92,6 @@ Your Gemini key belongs in a file named `.env` on your own computer. This repo o
 
 If a key ever leaks, delete it in Google AI Studio and create a new one.
 
-## This repo will grow
+## Where the files come from
 
-New lecture folders will be added here as later lectures are published. If a folder for a later lecture is not here yet, it has not been added to the repo.
+Every lecture folder holds the files from that lecture's resources on Udemy. Later lectures build on the same project, so a later folder also contains the earlier project files.

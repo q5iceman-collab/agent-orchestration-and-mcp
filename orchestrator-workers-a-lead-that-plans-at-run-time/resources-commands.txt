@@ -1,0 +1,49 @@
+Resources and resource templates: every command from the lecture
+Run these from this folder (the one with notes_server.py and pyproject.toml).
+They are the same on Windows (PowerShell) and Mac (Terminal).
+No API key is needed for this lecture.
+
+1. Get the project ready
+   uv sync
+
+2. Open the notes server in the Inspector (web page)
+   npx -y @modelcontextprotocol/inspector@2.17.0 uv run notes_server.py
+   Then open the link it prints, flip the switch to connect, and open the
+   Resources tab.
+   - Click list_notes, then Read Resource (or it reads on its own).
+     Expected: coffee
+               tea
+   - Click read_notes (under Templates), type coffee in the topic blank,
+     and click Read Resource.
+     Expected: - Cold brew steeps for about twelve hours.
+               - Espresso uses high pressure.
+   - Do the same with tea.
+     Expected: - Green tea is best brewed at about 80 degrees.
+
+3. The same checks without a browser (command-line mode)
+   List the resources (the fixed addresses):
+   npx -y @modelcontextprotocol/inspector@2.17.0 --cli uv run notes_server.py --method resources/list
+
+   List the resource templates (addresses with a blank):
+   npx -y @modelcontextprotocol/inspector@2.17.0 --cli uv run notes_server.py --method resources/templates/list
+
+   Read the list of topics:
+   npx -y @modelcontextprotocol/inspector@2.17.0 --cli uv run notes_server.py --method resources/read --uri notes://list
+   Expected text: coffee\ntea
+
+   Read the coffee notes:
+   npx -y @modelcontextprotocol/inspector@2.17.0 --cli uv run notes_server.py --method resources/read --uri notes://coffee
+
+   Read the tea notes:
+   npx -y @modelcontextprotocol/inspector@2.17.0 --cli uv run notes_server.py --method resources/read --uri notes://tea
+
+   Try a topic with no notes:
+   npx -y @modelcontextprotocol/inspector@2.17.0 --cli uv run notes_server.py --method resources/read --uri notes://travel
+   Expected text: No notes saved for the topic travel.
+
+4. The save_note tool still works
+   npx -y @modelcontextprotocol/inspector@2.17.0 --cli uv run notes_server.py --method tools/call --tool-name save_note --tool-arg topic=coffee --tool-arg "text=A new coffee note."
+
+5. See your notes
+   Windows:  type notes\coffee.md
+   Mac:      cat notes/coffee.md

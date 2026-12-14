@@ -1,0 +1,36 @@
+Protect Your Server with OAuth - the facts behind the lecture, with their sources
+
+MCP spec 2026-07-28, Basic > Authorization (modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
+- Authorization is optional, and applies to HTTP transports. A protected MCP server acts as an OAuth 2.1 resource server.
+  The authorization server (here Keycloak) signs users in and issues access tokens; the client is the app that calls the server.
+- The server publishes Protected Resource Metadata (RFC 9728). On a 401 it sends WWW-Authenticate: Bearer with resource_metadata=
+  pointing to it; the metadata lists authorization_servers. scopes_supported tells the client which scope to ask for.
+- Clients discover the authorization server through RFC 8414 / OpenID Connect discovery metadata and must use PKCE with S256.
+- Clients send the token in every request: Authorization: Bearer <token>. Tokens must not go in the URL.
+- The server must check that the token was issued for it (audience / resource) and must not pass it on to other services.
+- Client registration: pre-registration, Client ID Metadata Documents (the preferred way) or Dynamic Client Registration,
+  which 2026-07-28 marks as deprecated. This lecture uses a pre-registered public client (notes-cli, no secret).
+
+Python SDK mcp 2.3.0 (py.sdk.modelcontextprotocol.io: Server > Authorization; Client > OAuth clients)
+- MCPServer("name", token_verifier=..., auth=AuthSettings(...)) turns on the lock. TokenVerifier.verify_token returns an AccessToken,
+  or None for a bad token, and the SDK answers 401 with the WWW-Authenticate header.
+- AuthSettings: issuer_url (the authorization server), resource_server_url (this server), required_scopes.
+  The SDK serves /.well-known/oauth-protected-resource/mcp from these values.
+- OAuthClientProvider(server_url, client_metadata, storage, redirect_handler, callback_handler) is an httpx2 auth handler.
+  It handles the 401, reads the metadata, opens the login page, catches the code, swaps it for a token (PKCE) and retries.
+  If storage already has client info, it skips registration.
+
+Keycloak 26.8.2 (keycloak.org: Getting started with Docker; Importing and exporting realms; Keycloak as an MCP authorization server)
+- quay.io/keycloak/keycloak:26.8.2 with start-dev runs a development server on port 8080. Not for production.
+- --import-realm imports the realm files in /opt/keycloak/data/import at startup.
+- KC_BOOTSTRAP_ADMIN_USERNAME / KC_BOOTSTRAP_ADMIN_PASSWORD create the first admin user.
+- Metadata: http://localhost:8080/.well-known/oauth-authorization-server/realms/notes-demo
+- An audience mapper ("Included Custom Audience") on the mcp:tools client scope puts http://127.0.0.1:8000/mcp in the token's aud claim.
+
+Docker Desktop (docs.docker.com/desktop/setup/install/windows-install/ and mac-install/)
+- Windows: installer, WSL 2 backend recommended, accept the subscription terms at first start.
+- Free for personal use, education, non-commercial open source projects and small businesses
+  (fewer than 250 employees and less than 10 million US dollars in yearly revenue).
+
+Demo values only: admin password from your .env, user student / demo-pass-123, client notes-cli. Never use real accounts here.
+Next lecture: put your server online, and use it from Claude.

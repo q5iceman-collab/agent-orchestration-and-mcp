@@ -1,0 +1,21 @@
+Connect Many Servers to One Agent Loop - commands
+
+Windows (PowerShell) and Mac (Terminal), in the project folder:
+
+1. Install the packages (once):
+   uv sync
+
+2. Check that Node.js is installed (the filesystem server runs with npx):
+   node --version
+
+3. Put your Gemini API key in a file called .env (copy .env.example and rename the copy to .env):
+   GEMINI_API_KEY=your-key-here
+
+4. Run the two-server agent:
+   uv run two_server_agent.py
+
+5. Ask your own question:
+   uv run two_server_agent.py "Read ideas.md and save a note about it under the topic ideas."
+
+6. Check it without watching the screen:
+   uv run test_two_server_agent.py

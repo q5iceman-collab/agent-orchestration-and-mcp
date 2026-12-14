@@ -1,0 +1,20 @@
+Common problems with parallel.py
+
+429 RESOURCE_EXHAUSTED "Generate content requests per minute limit exceeded on Free Tier"
+  The free tier allows 15 requests a minute for gemini-3.5-flash-lite. parallel.py makes 6 calls, and --vote makes 5.
+  Wait a minute, then run again. Don't run both commands back to back.
+
+"All at once" is not faster
+  Network times change from run to run. Run it again. The saving is clearer with slower calls or more of them.
+
+RuntimeWarning: coroutine 'research' was never awaited
+  An async function was called without await (or without asyncio.gather). Put await in front of it.
+
+"asyncio.run() cannot be called from a running event loop"
+  You ran the code inside a notebook or another async program. Run it with uv run parallel.py in a terminal.
+
+Missing key / "API key not valid" / 400 or 403
+  Your .env has no GEMINI_API_KEY, or the key is wrong. Copy .env.example to .env and paste your key.
+
+"No module named google" or "dotenv"
+  Run the command with uv run inside the project folder, so uv uses the project's packages.

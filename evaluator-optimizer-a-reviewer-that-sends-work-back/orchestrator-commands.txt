@@ -1,0 +1,17 @@
+Orchestrator-workers: a lead that plans the subtasks at run time
+Run these in the agent-team project folder (Windows: PowerShell in VS Code; Mac: Terminal).
+lead.py starts your Research Notes server (notes_server.py) by itself, so you don't start it first.
+
+1. Put your free Gemini key in .env (copy .env.example to .env first). Never share .env.
+2. A question with two parts. The lead plans two subtasks, two workers fetch notes, and the lead combines the answers:
+   uv run lead.py
+3. Wait one minute (the free tier allows 15 requests a minute for Flash-Lite).
+4. A question with one part. Same code, but now the lead plans one subtask:
+   uv run lead.py "What do my notes say about tea?"
+5. Run the checks (the first seven need no key; the live runs need the key and take about a minute):
+   uv run test_lead.py
+
+What to expect:
+  "Lead's plan, decided at run time (2 subtasks)", one line per worker tool call, the worker answers, then the briefing.
+  The wording changes from run to run. The number of subtasks follows the question.
+Try your own: ask about coffee, tea and the November meetings in one question and see the plan grow to three subtasks.

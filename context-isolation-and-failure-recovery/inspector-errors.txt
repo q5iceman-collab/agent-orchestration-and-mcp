@@ -1,0 +1,26 @@
+What the common problems look like in the Inspector (all seen in our own tests)
+
+1. The folder in the command does not exist (for example sort-mee).
+   Terminal:  Warning: Cannot access directory C:\mcp-demo\sort-mee, skipping
+              Error: None of the specified directories are accessible
+   Inspector: the server will not connect (Failed, or Connection closed). No tools appear.
+   Fix:       stop the Inspector (Ctrl+C), correct the folder in the command, start it again.
+
+2. A tool is called with a path outside the allowed folder.
+   Inspector: the result is marked as an error, with the text:
+              Access denied - path outside allowed directories: C:\Windows not in C:\mcp-demo\sort-me
+   Fix:       use a path inside the folder you gave the server.
+
+3. The first Connect click says Failed (for example: OAuth is only supported for HTTP-based transports).
+   We saw this once, on the very first click after the page opened.
+   Fix:       reload the page (F5) and flip the switch again. If it persists, stop the Inspector and start it again.
+
+4. npx is not recognized, or spawn npx ENOENT.
+   Fix:       install Node.js (current LTS) from nodejs.org, then open a new terminal window.
+
+5. npm warns that your Node.js version is older than the Inspector wants (EBADENGINE).
+   The Inspector asks for Node.js 24.22.1 or newer (or 22.23.4+). On a slightly older 24.x it still ran in our test.
+   Fix:       install the current LTS to be safe.
+
+6. The link does not open, or the page says forbidden.
+   Use the exact link the terminal printed. It carries a one-time token. Do not type localhost:6274 from memory.

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "Q01",
+    "question": "Who exposes an MCP tool?",
+    "reference": "An MCP server exposes tools.",
+    "term": "server",
+    "baseline": "An MCP server exposes tools.",
+    "candidate": "An MCP server exposes tools."
+  },
+  {
+    "id": "Q02",
+    "question": "What does a trace describe?",
+    "reference": "A trace describes one complete run.",
+    "term": "run",
+    "baseline": "A trace describes one complete run.",
+    "candidate": "A trace describes one complete run."
+  },
+  {
+    "id": "Q03",
+    "question": "What does a span measure?",
+    "reference": "A span measures one operation.",
+    "term": "operation",
+    "baseline": "A span measures one operation.",
+    "candidate": "A span measures one operation."
+  },
+  {
+    "id": "Q04",
+    "question": "What connects traces across processes?",
+    "reference": "Trace context connects related work across processes.",
+    "term": "context",
+    "baseline": "Trace context connects related work across processes.",
+    "candidate": "Trace context connects related work across processes."
+  },
+  {
+    "id": "Q05",
+    "question": "Where should an API key be stored?",
+    "reference": "Keep the API key outside student resources and recordings.",
+    "term": "outside",
+    "baseline": "Keep the API key outside student resources and recordings.",
+    "candidate": "Keep the API key outside student resources and recordings."
+  },
+  {
+    "id": "Q06",
+    "question": "What does tool pinning detect?",
+    "reference": "Tool pinning detects a change in an approved definition.",
+    "term": "change",
+    "baseline": "A pinned hash proves all outputs are correct.",
+    "candidate": "Tool pinning detects a change in an approved definition."
+  },
+  {
+    "id": "Q07",
+    "question": "What does least privilege reduce?",
+    "reference": "Least privilege reduces permissions to the minimum needed.",
+    "term": "permissions",
+    "baseline": "Least privilege gives every server full access.",
+    "candidate": "Least privilege reduces permissions to the minimum needed."
+  },
+  {
+    "id": "Q08",
+    "question": "Should overlapping span durations be added?",
+    "reference": "Do not add overlapping spans to calculate total time.",
+    "term": "not add",
+    "baseline": "Add every overlapping span for total time.",
+    "candidate": "Do not add overlapping spans to calculate total time."
+  },
+  {
+    "id": "Q09",
+    "question": "What should be checked before removing a repeated call?",
+    "reference": "Check retry and freshness requirements first.",
+    "term": "freshness",
+    "baseline": "Always delete every repeated call.",
+    "candidate": "Check retry and freshness requirements first."
+  },
+  {
+    "id": "Q10",
+    "question": "Does a faster answer prove higher quality?",
+    "reference": "Speed alone does not prove higher quality.",
+    "term": "not prove",
+    "baseline": "A faster answer always has higher quality.",
+    "candidate": "A faster answer always has higher quality."
+  }
+]

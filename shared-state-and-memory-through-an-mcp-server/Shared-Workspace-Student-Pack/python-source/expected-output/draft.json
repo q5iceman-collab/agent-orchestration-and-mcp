@@ -1,0 +1,5 @@
+{
+  "title": "How MCP tools share useful work",
+  "body": "**Understanding MCP Server Tools in the MCP Python SDK**\n\nWhen setting up MCP server tools, the MCP Python SDK builds each tool's details directly from your function:\n\n* **Tool name:** Taken from the function's name.\n* **Tool description:** Taken from the function's docstring.\n* **Input schema:** Taken from the function's type hints.\n\nOnce these details are gathered, the MCP Python SDK also validates the arguments for you.\n\nSources: MCP Python SDK: Tools (https://py.sdk.modelcontextprotocol.io/servers/tools/)",
+  "saved_at": "2026-12-06T13:12:45+00:00"
+}

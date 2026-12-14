@@ -1,0 +1,20 @@
+Commands for Windows (PowerShell). Copy one line at a time.
+Run them in the project folder (the folder with pyproject.toml).
+
+GET READY
+  uv sync
+  Copy .env.example to a new file named .env, and put your own Gemini key after the = sign.
+  Never share .env, and never show it on screen.
+
+THE SAME REQUEST, THREE WAYS
+  The vague tool only:
+  uv run compare_tools.py vague "Please save a note about coffee: Cold brew steeps for about twelve hours."
+
+  The clear tool only:
+  uv run compare_tools.py clear "Please save a note about coffee: Cold brew steeps for about twelve hours."
+
+  Both tools at once (see which one the model picks):
+  uv run compare_tools.py both "Please save a note about coffee: Cold brew steeps for about twelve hours."
+
+ON A MAC
+  The same lines work in Terminal.

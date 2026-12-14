@@ -1,0 +1,75 @@
+Get Listed in the Official MCP Registry - commands
+==================================================
+The MCP Registry, mcp-publisher and a GitHub account are all free.
+The Registry is in preview: details may change. Docs: https://modelcontextprotocol.io/registry/quickstart
+
+1. Install mcp-publisher
+------------------------
+Windows (PowerShell), in your project folder:
+  $arch = if ([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture -eq "Arm64") { "arm64" } else { "amd64" }; Invoke-WebRequest -Uri "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_windows_$arch.tar.gz" -OutFile "mcp-publisher.tar.gz"; tar xf mcp-publisher.tar.gz mcp-publisher.exe; rm mcp-publisher.tar.gz
+  Then run it as  .\mcp-publisher.exe  (or move mcp-publisher.exe into a folder on your PATH).
+Mac (Homebrew):
+  brew install mcp-publisher
+Mac or Linux (no Homebrew):
+  curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher && sudo mv mcp-publisher /usr/local/bin/
+Check:
+  mcp-publisher --help
+Expected: "MCP Registry Publisher Tool" and the commands init, login, logout, publish, status, validate.
+
+2. Make server.json
+-------------------
+  mcp-publisher init
+Expected: "Created server.json". In this project it guesses a PyPI package called agent-team.
+Our server is online, so replace the file with the server.json from this folder (remotes instead of packages).
+Then change two things:
+  - "name": io.github.YOUR-GITHUB-USERNAME/research-notes
+  - "url":  your permanent https address ending in /mcp
+    (a quick tunnel address from the previous lecture changes every time, so it can't go in a listing)
+  - "repository" (optional): your own GitHub repository, or remove it.
+
+3. Validate it (publishes nothing)
+----------------------------------
+  mcp-publisher validate
+Expected:
+  Validating against https://registry.modelcontextprotocol.io...
+  ✅ server.json is valid
+Practice the error:
+  mcp-publisher validate server-too-long.json
+Expected: Error: validation failed: server returned status 422 ... "expected length <= 100" ... "body.description"
+
+4. Sign in with GitHub (only when you're ready to publish)
+----------------------------------------------------------
+  mcp-publisher login github
+Expected:
+  To authenticate, please:
+  1. Go to: https://github.com/login/device
+  2. Enter code: ABCD-1234
+  3. Authorize this application
+Open the link, sign in to your own GitHub account, type the code, authorize. Then:
+  Successfully authenticated!
+GitHub sign-in lets you publish only names that start with io.github.YOUR-GITHUB-USERNAME/
+
+5. Publish (public, and that version can't be changed)
+------------------------------------------------------
+  mcp-publisher publish
+Expected:
+  Publishing to https://registry.modelcontextprotocol.io...
+  ✓ Successfully published
+  ✓ Server io.github.YOUR-GITHUB-USERNAME/research-notes version 1.0.0
+To change anything later, raise "version" (for example 1.0.1) and publish again.
+To hide a version:  mcp-publisher status --status deleted --message "No longer maintained" io.github.YOUR-GITHUB-USERNAME/research-notes 1.0.0
+(Hidden versions stay in the Registry's history.)
+
+6. Find servers the way apps do (read only)
+-------------------------------------------
+  uv run check_listing.py everything
+  uv run check_listing.py io.github.modelcontextprotocol/server-everything
+Or call the API yourself:
+  Windows:  curl.exe "https://registry.modelcontextprotocol.io/v0.1/servers?search=research-notes&version=latest"
+  Mac:      curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=research-notes&version=latest"
+Searches need at least 3 characters. version=latest returns only the newest version of each server.
+
+7. Check this folder
+--------------------
+  uv run test_registry.py
+Expected: 8 passed, 0 failed (plus a NOTE until you put your own username in server.json).

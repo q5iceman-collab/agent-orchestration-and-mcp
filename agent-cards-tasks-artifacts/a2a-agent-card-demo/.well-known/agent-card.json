@@ -1,0 +1,44 @@
+{
+  "name": "Course Notes Specialist",
+  "description": "Finds concise explanations in a course knowledge base and returns a cited note.",
+  "supportedInterfaces": [
+    {
+      "url": "http://127.0.0.1:8765/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "course-note-search",
+      "name": "Search course notes",
+      "description": "Return a short lesson note for a supplied topic.",
+      "tags": [
+        "course",
+        "notes",
+        "search"
+      ],
+      "examples": [
+        "Find the key difference between a task and an artifact."
+      ],
+      "inputModes": [
+        "text/plain"
+      ],
+      "outputModes": [
+        "text/plain"
+      ]
+    }
+  ],
+  "version": "1.0.0"
+}

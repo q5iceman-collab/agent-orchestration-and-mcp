@@ -1,0 +1,25 @@
+Handoffs vs agents as tools: two ways to delegate
+Run these in the agent-team project folder (Windows: PowerShell in VS Code; Mac: Terminal).
+delegate.py uses your notes MCP server (notes_server.py) and a few helpers from lead.py.
+
+1. Put your free Gemini key in .env (copy .env.example to .env first). Never share .env.
+2. The handoff version (the front desk hands the whole conversation to the notes agent):
+   uv run delegate.py handoff
+3. Wait one minute (the free tier allows 15 requests a minute for Flash-Lite).
+4. The agents-as-tools version (the front desk asks one question and keeps control):
+   uv run delegate.py tools
+5. Compare the two saved transcripts side by side (no model calls):
+   uv run delegate.py compare
+6. Run the checks (the first five need no key; the live run needs the key):
+   uv run test_delegate.py
+
+What to expect:
+  handoff: "front desk calls transfer_to_notes_agent", the 3 messages the notes agent receives
+  (the whole conversation), read_notes(topic=coffee), then the notes agent answers Sam, and also
+  answers "Thanks!" because it now holds the conversation.
+  tools: "front desk calls ask_notes_agent(question=...)", the 1 message the notes agent receives
+  (the question only), the short result that comes back, then the front desk answers Sam.
+  compare: a table of who holds the conversation, what the notes agent saw, and what came back.
+  The wording of the answers changes from run to run.
+Each run saves transcript-handoff.json or transcript-tools.json in the folder for compare.
+Try your own: change USER_TURNS at the top of delegate.py, for example ask about tea.

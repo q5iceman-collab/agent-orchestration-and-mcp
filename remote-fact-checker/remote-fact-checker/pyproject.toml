@@ -1,0 +1,5 @@
+[project]
+name = "remote-fact-checker"
+version = "1.0.0"
+requires-python = ">=3.11,<3.14"
+dependencies = ["google-adk[a2a,mcp]==2.16.0","mcp==1.30.0","a2a-sdk>=1,<2","uvicorn>=0.30"]

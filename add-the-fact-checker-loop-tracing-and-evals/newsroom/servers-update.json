@@ -1,0 +1,36 @@
+{
+  "servers": {
+    "search": {
+      "module": "servers/search.py",
+      "purpose": "Wikipedia and arXiv discovery",
+      "status": "implemented",
+      "launch_module": "servers.search"
+    },
+    "fetch": {
+      "module": null,
+      "purpose": "Pinned official Fetch server with public source host allowlist",
+      "status": "implemented",
+      "launch_module": "mcp_server_fetch",
+      "package": "mcp-server-fetch==2026.12.5"
+    },
+    "notes": {
+      "module": "servers/notes.py",
+      "purpose": "Attributed research notes",
+      "status": "implemented",
+      "launch_module": "servers.notes"
+    },
+    "workspace": {
+      "module": "servers/workspace.py",
+      "purpose": "Shared findings and drafts",
+      "status": "implemented",
+      "launch_module": "servers.workspace"
+    },
+    "publishing": {
+      "module": "servers/publishing.py",
+      "purpose": "Save an approved cited Markdown briefing",
+      "status": "implemented",
+      "launch_module": "servers.publishing"
+    }
+  },
+  "stage": "servers"
+}
